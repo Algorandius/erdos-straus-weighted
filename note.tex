@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{20,42,62}
+\definecolor{sea}{RGB}{0,99,97}
+\definecolor{muted}{RGB}{66,87,102}
+\pdfinfo{/Title (Weighted signed factorizations for a prescribed Erdos-Straus denominator) /Author (Research note)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}{\color{sea}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}NUMBER THEORY \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{muted}14 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Erd\H{o}s--Straus \quad / \quad Prescribed denominators}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[2]{\par{\color{sea}\sffamily\bfseries\large #1}\par\vspace{-2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1}\par}
+\newcommand{\lb}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\proof}{\textit{Proof.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cq}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\pp}{\pmod}
+\newcommand{\smallref}[2]{\textbf{\color{sea}[#1]}\enspace #2\par}
+\linespread{1.11}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Weighted signed factorizations for a\\prescribed Erd\H{o}s--Straus denominator\par}
+\vspace{3pt}
+{\large\color{sea}Prime inputs $p\equiv1\bmod 24$ \quad $\cdot$ \quad Proofs and reproducible tests\par}
+\vspace{7pt}
+\lb{Status.} The general conjecture and the requested universal prime case remain open in this note. The results below are local sufficient conditions, two extremal theorems and an infinite-family construction. No priority or peer-review claim is made.
+
+\sub{Question and results}
+Given $p\equiv1\pmod{24}$ prime, choose a positive shift $c\equiv3\pmod4$ coprime to $p$. Prescribe $x=(p+c)/4$ and put $N=px$. Can this choice be completed to
+\[
+  \frac4p=\frac1x+\frac1y+\frac1z,\qquad y,z\in\Z_{>0}\,?
+\]
+A classical reduction turns this into a signed product of prime factors of $N$ modulo $c$. For $c=\ell^{2e+1}$ with $\ell\equiv3\bmod4$ prime, write $m=\varphi(c)/2$. Each factor is either a nonsquare or a square modulo $c$. We count prime copies, including repetitions.
+
+\lb{Failure.} Theorem 1 shows that if a completion fails despite the presence of nonsquares, then some quotient of the square subgroup, of odd order $k>1$, satisfies
+\[
+                 r+2b_k\le k-1.
+\]
+Here $r$ counts nonsquares and $b_k$ counts squares nontrivial in that quotient. At equality all nonsquare coordinates lie in one inverse pair, and the visible square coordinates lie in its doubled pair. Checking all divisors $k$ gives a sufficient test.
+
+\lb{Success.} Theorem 2 bounds every inclusion-minimal signed witness by $r+2b\le m$, now counting just its selected factors. We classify equality and realize all extremal profiles. Theorem 3 forces arbitrarily many disjoint extremal sublists simultaneously at any finite list of shifts, even in progressions excluding all small-factor witnesses.
+
+\lb{Counting.} For $m>1$ fixed, Theorem 4 gives the leading term for the number of completions minimal under deletion of prime factors, except on a set of primes with convergent reciprocal sum. The proof counts extremal supports and estimates a twelfth moment for prime factors of $p+c$.
+
+\lb{Experiment.} Among 97,320 prime--shift pairs the weighted test with its equality condition certifies 29,455. Exact completion is possible for 52,327. These counts measure a sufficient test and give no universal implication.
+
+\sub{How to read the note}
+Pages 2--4 prove the local results. Pages 5--6 construct prime families and give exact examples. Pages 7--8 report the checks, limitations and prior work. Appendices A and B supply auxiliary number theory. Pages 11--13 derive the counting formulas. The accompanying Python scripts require only the standard library.
+
+\newpage
+\sect{01}{From fractions to signed products}
+
+\lb{Reduction of the original problem (known).} If $4/q$ has a decomposition and $n=tq$, multiply all denominators by $t$. It therefore suffices to treat primes. At $q=2$ use $(1,2,2)$. For $q\equiv3\pmod4$ take $x=(q+1)/4$. The remainder is $1/(qx)$, which splits into two copies of $1/(2qx)$. For $q\equiv1\pmod4$ outside $1\bmod24$, take $x=(q+3)/4$. If $q\equiv2\pmod3$, then $x\equiv-1\pmod3$. Otherwise $q\equiv13\pmod{24}$ and $2\mid x$. In both cases $x$ has a divisor $A$ congruent to $-1$ modulo 3, namely $x$ or 2. Formula (2) below with $B=1$ completes the proof. Thus the requested universal assertion is equivalent to the original conjecture.
+
+\lb{Lemma 1 (classical divisor criterion).} Let $n\ge2$, $c>0$, $4\mid n+c$, $\gcd(c,n)=1$ and $c$ odd. Put $x=(n+c)/4$, $N=nx$. A completion exists precisely when there is a divisor $D\mid N^2$ with $D\equiv-N\pmod c$. Equivalently, some coprime positive $A,B$ satisfy $AB\mid N$ and $A+B\equiv0\pmod c$.
+
+\proof Subtraction gives $4/n-1/x=c/N$. As $4x\equiv n\pmod c$, we have $\gcd(N,c)=1$. The residual equation factors as
+\[
+             (cy-N)(cz-N)=N^2. \tag{1}
+\]
+Both factors are positive because $c/N$ exceeds each summand. Conversely, if $D$ has the stated residue then $N^2/D\equiv-N\pmod c$ too, so $y=(N+D)/c$ and $z=(N+N^2/D)/c$ are positive integers. Write $D/N=A/B$ in lowest terms. For each prime $q$, its exponent in $D/N$ is between $-v_q(N)$ and $v_q(N)$, exactly the condition $AB\mid N$ when $A,B$ are coprime. Since $B$ is invertible modulo $c$, the congruence is $A+B\equiv0$. Conversely these data give
+\[
+ y=\frac{N(A+B)}{cB},\qquad z=\frac{N(A+B)}{cA},\qquad
+ \frac1y+\frac1z=\frac{c(B+A)}{N(A+B)}=\frac cN. \tag{2}
+\]
+This calculation also works if $A,B$ share a factor and $AB\mid N$.\done
+
+\sub{Coordinates}
+Give each prime copy in $N$ an exponent in $\{-1,0,1\}$. The chosen product must equal $-1$ modulo $c$. Positive and negative exponents give $A$ and $B$. For $c=\ell^{2e+1}$ as on page 1, the square subgroup is cyclic of odd order $m$ (page 9). Choose its generator $g$. Uniquely write each copy as $(-1)^\eps g^a$ with $a\in C_m=\Z/m\Z$. Call the lists of $a$ with $\eps=1,0$ respectively $R,S$. We need a signed sum equal to $(1,0)$ in $C_2\times C_m$. The full list has even $r=|R|$ because $4N\equiv n^2\pmod c$. If $r=0$ the shift fails. Every statement about a list counts multiplicities.
+
+\newpage
+\sect{02}{A weighted obstruction to failure}
+
+\lb{Theorem 1.} Take lists $R,S$ in $C_m$ with $m$ odd and $r=|R|>0$ even. Each term of $R$ has sign coordinate 1 and each term of $S$ sign coordinate 0. Suppose the signed sums miss $(1,0)$. Then for some divisor $k>1$ of $m$, no term of $R$ vanishes modulo $k$ and, with $b_k=\#\{s\in S:s\not\equiv0\pmod k\}$,
+\[
+                   r+2b_k\le k-1. \tag{3}
+\]
+At equality there is a generator $a$ of $C_k$ such that $R\bmod k\subseteq\{a,-a\}$ and $S\bmod k\subseteq\{0,2a,-2a\}$. Conversely, this alignment with (3) in any such quotient implies failure.
+
+\proof Let $O$ consist of coordinates of signed sums of sign 1. It is nonempty, symmetric and misses 0. The periods $H=\{h:O+h=O\}$ form a subgroup by closure under translations and inverses. Quotient by $H$, writing $C_m/H=C_k$. The image of $O$ still misses 0 since $O$ is a union of cosets. It has no nonzero period, since a period would lift to one of $O$. Thus $k>1$, and every term of $R$ stays nonzero. Work in this quotient, ignoring zero terms of $S$.
+
+First insert all $R$ terms in any order. Let $E_i,O_i$ denote the two sign slices after $i$ terms and $P_i$ the full set of signed sums in $C_2\times C_k$. Initially $P_0=\{(0,0)\}$. No nonzero translation of sign 0 can stabilize $P_i$, since its period persists on adding any further sets and would stabilize the final odd slice. A period of sign 1 would, on multiplication by $k$, give the period $(1,0)$, impossible since the origin belongs to $P_i$ but $(1,0)$ does not. Thus inserting a nonzero term strictly grows $P_i$. Each $P_i$ is symmetric and contains precisely one self-inverse point, the origin. Consequently $|P_i|\ge 2i+1$.
+
+For the last term $u\in R$, $O_r$ contains both $O_{r-1}$ and $E_{r-1}+u$. Hence $|O_r|\ge\lceil(2r-1)/2\rceil=r$. Each subsequent visible square $v$ replaces the odd slice $U$ by $U+\{0,v,-v\}$. Equality of the sets would give a persistent period. The size therefore increases by at least two since the slice stays symmetric and avoids 0. This proves (3).
+
+\lb{Rigidity, first step.} If equality holds then $|O_r|=r$. For $r=2$ this forces the two $R$ entries to agree up to sign. For $r\ge4$, $|E_{r-1}|$ is odd and at most $r$, so $|P_{r-1}|=2r-1$. Every increment was exactly two. Any two entries can come first. Unless they agree up to sign, they produce at least four odd points and at least three even points, contradicting $|P_2|=5$. Thus all entries are $\pm a$ for one $a$. The remaining argument follows on page 4.
+
+\newpage
+\sect{03}{Rigidity and minimal successful lists}
+
+The slice $O_r$ consists of the odd multiples $-(r-1)a,\ldots,(r-1)a$ in steps of $2a$. It has $r$ points. Any visible square $v$ can be inserted first and must add exactly two points. If $v\notin\langle a\rangle$, its two translates are in distinct new cosets (the quotient has odd order), adding $2r$ points. Inside $\langle a\rangle$ of order $l$, use $2a$ as unit and translate the interval to $[0,r-1]$. Since the enlarged set still misses a point of this subgroup, $l-r\ge3$. Write $v$ up to sign as $t$ units with $1\le t\le(l-1)/2$. If $2\le t\le r$, the translates cover at least $\min(l-r,2t)\ge3$ new points at the ends. If $t>r$, both translates miss the original interval and are distinct, so add at least $r+1$ points. Thus $v=\pm2a$. The final slice has $k-1$ points in $\langle a\rangle$ and misses 0, so $l=k$. Conversely an aligned odd sum is an odd multiple of $a$ with coefficient of absolute value at most $r+2b_k<k$; it cannot vanish. This finishes Theorem 1.\done
+
+\lb{Theorem 2 (support bound).} In $C_2\times B$, with $B$ a finite abelian group of odd order $m$, call a sublist minimal if it admits a signed sum $(1,0)$ and no proper sublist does. If it contains $r$ sign-one and $b$ sign-zero entries then $r$ is odd and
+\[
+                       r+2b\le m. \tag{4}
+\]
+For $m>1$ equality requires $B$ cyclic. After orienting entries by a successful choice of signs, all sign-one coordinates are one generator $a$ and all sign-zero coordinates are $2a$. Conversely every such list with $r$ odd and $r+2b=m$ is minimal.
+
+\proof All entries must be used. Leave one sign-one term aside, pair the others arbitrarily, and treat each pair sum and each individual sign-zero term as a block in $B$. Make two copies of each block. This list of length $r-1+2b$ is zero-sum-free. Otherwise subtract the chosen zero sum from the oriented solution. A block selected once is deleted and one selected twice is reversed, preserving the sign parity. If all selected blocks were doubled, their single copies also sum to zero since $m$ is odd. Either way some block can be deleted, contradicting minimality.
+
+The partial sums of this list, including 0, are distinct, proving (4). At length $m-1$ they exhaust $B$ in any order. Swapping neighbors changes at most one partial sum, so leaves it unchanged. Hence all blocks equal one generator $h$. If $b>0$ it is fixed by a sign-zero term, and any unpaired coordinate equals $-(m-1)h/2=h/2$ in $B$. If $b=0$, $r=m\ge5$, any two disjoint pair sums agree; overlapping pairs can be compared through a pair disjoint from both. Thus all coordinates coincide. For $r=m=3$ three nonzero entries summing to zero in $C_3$ coincide as well. In all cases $a=h/2$ generates. Conversely the full sum works and every proper odd signed sum has nonzero odd coefficient of absolute value below $m$.\done
+\newpage
+\sect{04}{Extremal sublists in prime progressions}
+
+Fix a finite nonempty set $\mathcal C$ of shifts $c=\ell^{2e+1}$ as on page 1, a cutoff $Y\ge2$ and an integer $J\ge1$. Choose, independently for each $c$, any odd $r_c>0$ and $b_c\ge0$ with $r_c+2b_c=m_c=\varphi(c)/2$. For a reduced class $p\equiv a\pmod M$ with $24\mid M$ and $a\equiv1\pmod{24}$, relative Dirichlet density is the limit as real $s\downarrow1$ of the sum of $p^{-s}$ over the selected primes divided by that over the whole class.
+
+\lb{Theorem 3.} In every such class, a set of relative Dirichlet density one has, simultaneously for every $c\in\mathcal C$, at least $J$ distinct completions with $x_c=(p+c)/4$. Their witnesses use pairwise disjoint sets of primes $q>Y$ dividing $x_c$, each set minimal with the chosen extremal profile. We may additionally arrange, by choosing the class $1$ modulo a larger modulus, that no signed witness at any of these shifts uses only primes at most $Y$.
+
+\proof Discard the finitely many $p\le\max\mathcal C$. For a given $c$, choose a generator $g$ of its squares. For each desired sublist request $r_c$ distinct primes in the class $-g\bmod c$ and $b_c$ distinct primes in the class $g^{-2}\bmod c$. Each prime must divide $x_c$. Put the first group in a product $A$ and the second in $B$. Then
+\[
+            A/B\equiv(-1)^{r_c}g^{r_c+2b_c}=-1\pmod c.
+\]
+Formula (2) applies. By Theorem 2 the sublist is minimal, after reversing the second group. For $m_c=1$ the list is one prime congruent to $-1$, also minimal. The ratio $y/z=A/B$ distinguishes disjoint lists even up to inversion.
+
+There are finitely many requested slots. Assign each a disjoint supply of eligible primes $q>\max(Y,\max\mathcal C)$ coprime to $M$ with divergent reciprocal sum. This is possible by the progression estimate on page 10: cycle through the slots, each time taking a fresh finite block with reciprocal sum at least one, above all previous blocks. For a fixed slot and finite block union $F$ in its supply, failure to hit any $q\in F$ means avoiding $p\equiv-c\pmod q$ for each $q$. Each excluded class is nonzero. By the Chinese remainder theorem and page 10 the relative density of this finite avoidance event is
+\[
+                    \prod_{q\in F}\left(1-\frac1{q-1}\right).
+\]
+This tends to 0 by divergence. The event of missing the whole supply has upper relative density zero by containment, and a finite union over slots still has density zero. Each hit gives $q\mid x_c$ as $q$ is odd.
+
+Finally take $p\equiv1$ modulo $24\prod_{q\le Y,\ q\ {\rm prime}} q$ and $p>Y$. Any odd $q\le Y$ dividing $px_c$ has $c\equiv-1\pmod q$, so $q$ is a square modulo $c$ by page 9. For $q=2$, even $x_c$ forces $c\equiv7\bmod8$ and the same conclusion. These factors alone cannot represent $-1$.\done
+
+\newpage
+\sect{05}{Two exact local classifications}
+
+\lb{Lemma 2 (one missing inverse pair).} Suppose the full list has an even number of sign-one terms. Reserve a sublist of sign-zero terms whose signed sums in the odd group $B$ cover $B\setminus\{a,-a\}$ exactly, with $a\ne0$. Then failure occurs precisely when either there are no sign-one terms, or there are exactly two, their coordinates are in $\{a,-a\}$, and all remaining sign-zero coordinates outside the reserve vanish.
+
+\proof In a failure every odd sum of the unreserved terms belongs to $\{a,-a\}$, since otherwise it can be cancelled. In particular every sign-one coordinate belongs to that pair. Three such terms could be oriented to give $3a\notin\{a,-a\}$, since $B$ has odd order. Thus if any occur there are exactly two. Adding a remaining sign-zero term $v$ to the pair must keep it inside itself. A nonzero translation preserving two points would have order two, impossible here. The two stated patterns both miss the target directly.\done
+
+\lb{Corollary.} For $p\equiv1\pmod{24}$ prime the following table gives exact joint failure criteria, allowing either placement of $p$ in the two residual denominators. Put $x=(p+c)/4=FU$. Delete all prime factors congruent to $1\bmod c$ from $U$, retaining the residues of the others with multiplicity.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$c$ & $F$ & $g$ & Missing exponents & Exceptional residue lists of $U$\\
+\midrule
+11 & 3 & 3 & $\pm2\bmod5$ & $(2), (6), (2,6)$\\
+23 & 6 & 2 & $\pm5\bmod11$ & $(5), (14), (5,14)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shift fails exactly if every prime factor of $x$ is a square modulo $c$, or the residue list is in the last column.
+
+\proof In both cases $F\mid x$ and $4F=c+1$, so $p\equiv U\pmod c$. The indicated generators have the claimed prime orders by $3^5\equiv1\pmod{11}$ and $2^{11}\equiv1\pmod{23}$. For $11$ the factor 3 supplies $0,\pm1$ in $C_5$. For $23$ the factors 2 and 3 have coordinates $1,-3$ in $C_{11}$ and supply $-4,\ldots,4$. The missing exponents correspond to the nonsquares $-g^{\pm a}$ listed in each row. Apply Lemma 2 to $N=px$. If $p$ is a nonsquare, $U$ contributes just one matching nonsquare. If $p$ is a square in the exceptional case then $p\equiv1$ and the two nonsquares in $U$ are inverse. The converse follows from $p\equiv U$ and the same lemma.\done
+
+\lb{Worked example.} For $c=11$, $p=80929$, $x=20235=3\cdot19\cdot5\cdot71$. Choose $A=19$, $B=355$. The three selected primes have residues $8,5,5$, giving the sharp profile $(1,2)$ of Theorem 2. Their ordinary subset products miss $-1$; the ratio succeeds since $A+B=374=34\cdot11$. Formula (2) gives $(x,y,z)=(20235,156840402,2930439090)$. Minimality refers to the three selected copies only.
+
+\newpage
+\sect{06}{Computational audit}
+\lb{Protocol.} An Eratosthenes sieve gives 9,732 primes $p\le10^6$ with $p\equiv1\pmod{24}$. We used all ten shifts below for every prime. Columns U, W, R count sufficient certificates obtained by excluding every possible quotient. U uses $r+b_k\le k-1$ as a necessary condition for failure, W uses (3), and R also uses rigidity. All require $r>0$ and discard quotients with a vanishing sign-one coordinate. U is a deliberately weaker comparison, not a reproduction of any published algorithm.
+\begin{center}
+\begin{tabular}{r rrr rrr}
+\toprule
+$c$ & U & W & R & Exact hits & All squares & Other misses\\
+\midrule
+ 3 &5192&5192&5192&5192&4540&0\\
+ 7 &7350&7350&7350&7350&2382&0\\
+11 &4203&5928&6517&6517&2688&527\\
+19 &1326&1399&1737&3802&3329&2601\\
+23 &900&3407&5331&7510&2092&130\\
+27 &616&667&1078&3432&4552&1748\\
+31 &702&879&1099&5202&2948&1582\\
+43 &470&470&470&2678&2287&4767\\
+47 &339&365&417&6796&2324&612\\
+59 &264&264&264&3848&3147&2737\\
+\midrule
+Total & 21362 & 25921 & 29455 & 52327 & 30289 & 14704\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lb{Independent arithmetic checks.} For each prime copy $q$ the exact solver multiplies each reachable divisor residue by $1,q,q^2$ and retains one actual divisor per residue. This enumerates $D\mid N^2$ modulo $c$ by induction. Every returned triple passed $4xyz=p(xy+xz+yz)$. For 140 pairs with $p\le1000$ a separate search tested $N/c<y\le2N/c$ and integrality of $Ny/(cy-N)$. This interval is necessary for $y\le z$ and suffices with the integrality test. Both methods agreed. The page 6 tests matched all 19,464 relevant exact decisions.
+
+\lb{Stress tests.} In $C_m$, $m=3,5,7,9,11,15$, the two scripts enumerate multisets up to inversion within the caps in \texttt{groups.csv} and \texttt{support.csv}. They omit neutral terms and immediate single-term hits. Among 150,656 even-$r$ inputs, 1,961 avoided the target, 661 had nontrivial odd-slice periods, and 607 attained (3) at the stabilizer quotient. Among 64,542 odd-$r$ inputs, 996 were minimal and 50 attained (4). No check failed.
+
+\lb{A failed global strategy.} The ten exact tests together missed $496609$, $532249$, $940801$. Scanning $c=3,7,11,\ldots$ gives first successful shifts $51,55,15$ respectively, all composite. For example the last prime has the triple $(235204,14752010622,3525191411677808388)$. The other two triples are reproduced by \texttt{support.py}. This refutes sufficiency of this ten-shift list only.
+
+\newpage
+\sect{07}{Scope, obstacles and prior work}
+
+\lb{What is established here.} The two weighted inequalities, their equality arguments, and the simultaneous construction with prescribed minimal profiles are the derivations offered for scrutiny. They apply to lists with repetitions. Only Theorem 1 requires even $r$; Theorem 2 is about a minimal sublist and has odd $r$. Lemma 1, the reduction to prime inputs, the signed-product viewpoint, ordinary subgroup obstructions and the prime progression theorem are known. The exact small shifts are illustrations with substantial prior overlap. The note was AI-assisted and has not been independently refereed. A targeted literature search did not establish priority for any result.
+
+\lb{Why this does not prove the conjecture.} An exact miss for one shift is compatible with success elsewhere. For example $p=97,c=23$ gives $x=30$ and $U=5$, a genuine exception on page 6. Also, (3) is only necessary for failure and can hold on successful inputs. For $p=457,c=23$, $x=120$, the nonzero counts are $r=2,b_{11}=4$. Equality holds, but the factors 2 and 3 are neither equal nor inverse modulo 23, so rigidity forces success. The triple is $(120,2385,8719560)$.
+
+Density one for fixed data gives no control on the last exceptional prime. Uniformly choosing a suitable shift for each prime would require relating factorizations of distinct $p+c$, or a different construction. The progression argument chooses primes after specifying shifts. It cannot reverse these quantifiers. The theorem about large factors excludes bounded factor sizes, not a fixed list of shifts with unrestricted factors.
+
+\sub{Selected sources and comparison}
+{\small
+\smallref{1}{C. Elsholtz and T. Tao, \href{https://arxiv.org/abs/1107.1010}{Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions}, 2013. Background on Type I and Type II and the limitations of polynomial identities.}
+\smallref{2}{B. Dahan, \href{https://arxiv.org/abs/2608.24035}{Sieve dimension and search depth}, 2026 preprint, sections 2 and 4. Fixed-shift criteria and obstructions. See also \href{https://arxiv.org/abs/2611.08717}{Composite witness sieves}, 2026 preprint. No claimed analytic exponent is used here.}
+\smallref{3}{CENTL project notes, 2026, \href{https://github.com/chasebryan/centl/blob/main/research/erdos-straus/BINARY-R-KNESER-DEFECT.md}{binary Kneser defect}, \href{https://github.com/chasebryan/centl/blob/main/research/erdos-straus/ES-TWO-TARGET-SIGNED-BOX-EQUIVALENCE.md}{signed-box equivalence}, \href{https://github.com/chasebryan/centl/blob/main/research/erdos-straus/Q11-TYPE-I-COMPANION.md}{shift 11} and \href{https://github.com/chasebryan/centl/blob/main/research/erdos-straus/STRONG-ES-Q23-EXACT-FILTER.md}{shift 23}. Close predecessors. Here we stabilize the sign-one slice and charge visible squares twice.}
+\smallref{4}{Z. Jiang, \href{https://aixiv.online/pdf/2611.00588}{Exact obstruction classifications for four fixed layers}, 2026 preprint. Its $(kp+1)/4$ differs from our $(p+c)/4$; the forced factors at 23 and residues 5 and 14 overlap.}
+\smallref{5}{\href{https://hexagonmath.org/2612.00589v2}{Odd quadratic characters explain almost all failures of a prescribed Erd\H{o}s--Straus denominator}, AI-generated preprint, 2026. Context on fixed shifts; no results from it are assumed.}
+\smallref{6}{A. Sutherland, MIT 18.785, \href{https://math.mit.edu/classes/18.785/2017fa/LectureNotes18.pdf}{Dirichlet $L$-functions and primes in arithmetic progressions}. Background for page 10.}
+\smallref{7}{Y. Cao and X. Xu, \href{https://arxiv.org/abs/2610.32302}{Prime numbers of the form $24m+1$ and Erd\H{o}s--Straus conjecture}, 2026 preprint. Numerical tests of solvability polynomials are distinct from universal coverage.}
+}
+\newpage
+\sect{A}{Squares and small prime factors}
+
+\lb{Unit groups.} For an odd prime $\ell$ and $j\ge1$, the invertible classes modulo $\ell^j$ form a cyclic group of order $(\ell-1)\ell^{j-1}$. Indeed, modulo $\ell$ let $d$ be the least common multiple of the element orders. An element of order $d$ exists: take, for each exact prime power dividing $d$, an element whose order contains that power and raise it to remove the other factors. Their product has order $d$ since the orders are coprime. All $\ell-1$ units are roots of $X^d-1$ over the field, so $d\ge\ell-1$ and hence $d=\ell-1$ by Lagrange's theorem.
+
+Choose an integer lift $w$ of such a generator with $v_\ell(w^{\ell-1}-1)=1$. One of $w,w+\ell$ works since their $(\ell-1)$-st powers differ modulo $\ell^2$ by $(\ell-1)w^{\ell-2}\ell$. For $t\ge1$ and $\ell\nmid u$, binomial expansion gives
+\[
+       (1+\ell^t u)^\ell\equiv1+\ell^{t+1}u\pmod{\ell^{t+2}} .
+\]
+Thus the order of $w$ increases by a factor $\ell$ at each lift, as the preceding order no longer works and its $\ell$-fold multiple does. This proves cyclicity. Being a square is equivalent to having even generator exponent, unchanged by reduction modulo $\ell$. When $\ell\equiv3\bmod4$, the square subgroup has odd order $m$ and $-1$ is outside it. This proves the coordinate decomposition used on page 2.
+
+\sub{The residue computation used on page 5}
+Write $(u/l)$ for the Legendre symbol at an odd prime $l\nmid u$, equal to $1$ for squares and $-1$ otherwise. For $i=1,\ldots,h=(l-1)/2$ reduce $iu$ to a representative in $[-h,h]$. The absolute values permute $1,\ldots,h$ since $iu\equiv\pm ju$ forces $i=j$ in that range. Multiplying gives $u^h\equiv(-1)^v\pmod l$, where $v$ counts negative representatives. By cyclicity this equals $(u/l)$.
+
+For positive odd $u$ the sum of the ordinary residues $iu-l\lfloor iu/l\rfloor$ is congruent modulo 2 to $\sum_{i=1}^h i+v$ by centering them. Thus $v\equiv\sum_{i=1}^h\lfloor iu/l\rfloor\bmod2$. For distinct odd primes $q,\ell$, applying this with the two primes in either order counts the points on the two sides of the line $y=qx/\ell$ in the rectangle $1\le x\le(\ell-1)/2$, $1\le y\le(q-1)/2$. No point is on the line. The sum of the two floor sums is the number of points, proving quadratic reciprocity.
+
+Consequently if $c=\ell^{2e+1}$ and $\ell\equiv3\bmod4$, then for $q\mid c+1$ odd prime,
+\[
+         (q/\ell)=(-1)^{(q-1)/2}(\ell/q)=(-c/q)=1 .
+\]
+For $u=2$ the negative count is $h-\lfloor\ell/4\rfloor$, even for $\ell\equiv7\bmod8$. This applies when $c\equiv7\bmod8$, since every odd square is 1 modulo 8. These are exactly the small-factor facts required.
+
+\newpage
+\sect{B}{The prime progression estimate}
+
+For fixed $M\ge2$ and $\gcd(a,M)=1$ the classical estimate needed on page 5 is
+\[
+ \sum_{p\equiv a\bmod M}p^{-s}
+     =\frac{1}{\varphi(M)}\log\frac1{s-1}+O_M(1)
+             \quad (s\downarrow1,\ s\text{ real}). \tag{5}
+\]
+Here $p$ always runs over primes. We include the argument using elementary complex analysis, unique factorization and finite character orthogonality.
+
+\lb{Characters.} Let $G=(\Z/M\Z)^\times$ and $h=|G|$. Its characters are homomorphisms to the unit circle, extended by zero off the units. A character of a subgroup extends when adjoining an element $u$ by choosing a $d$-th root of the value on $u^d$, where $d$ is the least positive exponent putting $u^d$ in the subgroup. Writing members as $vu^i$ with $0\le i<d$ proves this is well-defined and gives exactly $d$ choices. Induction gives $h$ characters in total. At an element of order $f$, every $f$-th root occurs $h/f$ times by starting with its cyclic subgroup. Thus the sum over characters at any nonidentity element is zero.
+
+\lb{Nonvanishing at 1.} For $\Re s>1$, write $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}$ with its Euler product, valid by absolute convergence. Nonprincipal characters sum to zero over a period (multiply the residues by a unit on which the value differs from 1). Their bounded partial sums give holomorphic continuation to $\Re s>0$ by partial summation, via $s\int_1^\infty(\sum_{n\le t}\chi(n))t^{-s-1}\,dt$. The principal factor is $\zeta(s)\prod_{p\mid M}(1-p^{-s})$, with just a simple pole at 1 in this region, since
+\[
+      \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{t\}t^{-s-1}\,dt .
+\]
+If any nonprincipal factor vanished at 1, $F=\prod_\chi L(s,\chi)$ would be holomorphic throughout $\Re s>0$. At $p\nmid M$ its local factor is $(1-p^{-fs})^{-h/f}$ for $f=\ord_M(p)$. Hence $F=\sum a_n n^{-s}$ has nonnegative coefficients with $a_{t^h}\ge1$ whenever $\gcd(t,M)=1$. Taylor expansion at 2 would give for every real $0<\sigma<2$
+\[
+ F(\sigma)=\sum_{j\ge0}\sum_{n\ge1}
+ \frac{a_n}{n^2}\frac{((2-\sigma)\log n)^j}{j!}=\sum_n a_n n^{-\sigma}.
+\]
+Termwise differentiation at 2 is justified by absolute convergence nearby, and the interchange uses nonnegativity. At $\sigma=1/h$ the right side dominates the divergent harmonic sum over $t\equiv1\bmod M$, a contradiction.
+
+\lb{Conclusion.} Taking the logarithm defined by the Euler series gives $\log L(s,\chi)=\sum_p\chi(p)p^{-s}+O(1)$ since prime powers of exponent at least two contribute a bounded sum. Near 1 on the real axis it is bounded for nonprincipal characters by nonvanishing and continuity of a local logarithm, and equals $\log(1/(s-1))+O_M(1)$ for the principal one. Multiply by $\overline{\chi(a)}$, sum and divide by $h$ to obtain (5). Divergence of the reciprocal sum follows by comparison with $s>1$.\done
+\newpage
+\sect{08}{Counting minimal completions}
+
+This section refines the existence result. Fix $c=\ell^{2e+1}\equiv3\bmod4$ as before, now with $m=\varphi(c)/2>1$. For $p\equiv1\pmod{24}$ prime, $p>c$, the ratio $A/B=y/z$ in lowest terms specifies one completion by (2), up to interchanging $y,z$. Its support is the multiset of prime factors of $AB$. Count it as minimal if no proper submultiset admits a signed solution in any orientation. Write $M_c(p)$ for the number of such unordered completions, and $M_{r,b}(p)$ for the number with exactly $r$ nonsquare and $b$ square copies in that support. This is minimality under deletion, not minimum denominator size.
+
+\lb{Theorem 4.} Put $L_p=\log\log p$. Outside a set of primes with convergent reciprocal sum, simultaneously for all $r$ odd, $b\ge0$ with $r+2b=m$,
+\[
+ M_{r,b}(p)=\frac{\varphi(m)}{2\,r!\,b!}
+                  \left(\frac{L_p}{m}\right)^{r+b}
+                  \left(1+O_c(L_p^{-1/4})\right).
+ \tag{6}
+\]
+In particular
+\[
+           M_c(p)=\frac{\varphi(m)}{2\,m!}
+              \left(\frac{L_p}{m}\right)^m
+                    \left(1+O_c(L_p^{-1/4})\right).
+ \tag{7}
+\]
+The constants depend on the fixed shift. These estimates do not assert uniformity in $c$.
+
+\proof Let $a$ run through one generator from each inverse pair in $C_m$. Let $U_a,V_a$ count distinct primes dividing $N=px$ whose residues belong to $\{-g^a,-g^{-a}\}$ and $\{g^{2a},g^{-2a}\}$, respectively. Each pair consists of two distinct classes since $m>1$ is odd. Theorem 2 gives an exact expression for the part of $M_{r,b}$ with squarefree $AB$:
+\[
+                      \sum_{a\bmod\pm1}^{*}
+                         \binom{U_a}{r}\binom{V_a}{b}.
+ \tag{8}
+\]
+Indeed one selected nonsquare determines the generator up to sign. With that sign fixed each selected factor has a unique orientation, and reversing them all interchanges $y,z$. Distinct chosen supports give distinct reduced ratios by unique factorization.
+
+By the estimate proved on pages 12--13, $U_a,V_a=L_p/m+O_c(L_p^{3/4})$ outside the indicated exceptional set. Passing from $p+c$ to $N$ changes at most the primes 2 and $p$. There are $O_c(L_p)$ distinct primes in $N$. A repeated factor leaves at most $r+b-1$ distinct choices of prime positions, giving $O_c((1+L_p)^{r+b-1})$ additional ratios since lengths and signs are bounded. Expanding the binomials in (8) proves (6). Every minimal support other than $(r,b)=(m,0)$ has length at most $m-1$ by (4). The same counting bound gives (7).\done
+
+\newpage
+\sect{09}{A concentration estimate for shifted primes}
+
+\lb{Lemma 3.} Fix $c>0$ and a reduced class $u\bmod c$. Let $\omega_u(t)$ count distinct primes $q\mid t$ with $q\equiv u\pmod c$. Apart from a set of primes $p$ whose reciprocal sum converges,
+\[
+             \omega_u(p+c)=\frac{\log\log p}{\varphi(c)}
+                            +O_c((\log\log p)^{3/4}).
+ \tag{9}
+\]
+We give a proof to specify the error and exceptional set used in Theorem 4. The method uses a truncated inclusion-exclusion upper bound and a high even moment.
+
+\proof First (5) implies $\sum_{q\le z,\ q\equiv u\bmod c}1/q=(\log\log z)/\varphi(c)+O_c(1)$ (here $c\ge2$; modulus 1 uses all primes). To justify the cutoff, the primes in $(t,2t]$ for integer $t\ge2$ divide $\binom{2t}t\le4^t$, so on $2^j<q\le2^{j+1}$ their number is $O(2^j/j)$ for $j\ge1$. At $s=1+1/\log z$ the difference below $z$ is at most $\sum_{q\le z}(\log q)/(q\log z)=O(1)$ by dyadic summation. The tail is $O(\sum_{j\ge\lfloor\log_2 z\rfloor}2^{-j/\log z}/j)=O(1)$ by comparison with a geometric series. The same calculation with $\log\zeta$ gives $\sum_{q\le z}1/q=\log\log z+O(1)$.
+
+Let $X$ be sufficiently large, $L=\log\log X$, $y=X^{1/(1000L)}$, $z=X^{1/30}$ and $R=2\lceil20L\rceil$. For integers $1\le n\le X$ define
+\[
+ \begin{split}
+ Z(n)&=\#\{q\le y:q\mid n\},\\
+ W(n)&=\sum_{\substack{q\le z\\q\equiv u\bmod c}}{\bf1}_{q\mid n+c}-\mu,\qquad
+ \mu=\sum_{\substack{q\le z\\q\equiv u\bmod c}}\frac1{q-{\bf1}_{q\le y}}.
+ \end{split}
+\]
+All sums indexed by $q$ are over primes. Thus $\mu=L/\varphi(c)+O_c(1)$ since the adjustments total $O(\sum_q1/q^2)$. Put $B_R(t)=\sum_{i=0}^R(-1)^i\binom ti$. For $t>0$ Pascal's identity gives $B_R(t)=\binom{t-1}R$ since $R$ is even. Consequently
+\[
+  {\bf1}_{t=0}\le B_R(t)\le {\bf1}_{t=0}+\binom tR,\qquad t\ge0.
+\]
+For primes $p>y$, $Z(p)=0$. We may therefore bound their twelfth moment by summing $W(n)^{12} B_R(Z(n))$ over all $n\le X$.
+
+\lb{Comparison model.} Take independent uniform residues $n\bmod q$ for each prime $q\le z$. Write $\mathbb E$ for this finite expectation. Expansion of the moment gives
+\[
+ \sum_{n\le X}W(n)^{12} B_R(Z(n))
+      =X\,\mathbb E[W^{12}B_R(Z)]+O(X^{1/2}). \tag{10}
+\]
+The error and the model estimate are verified on the next page.
+
+\newpage
+\sect{10}{Proof of concentration and a finite check}
+
+Each indicator monomial in (10) either has conflicting requirements or specifies one class modulo the product of its distinct primes. The Chinese remainder theorem gives the model probability as its density, and counting integers costs at most one in absolute error. The sum of the absolute coefficients, before collecting terms, is at most
+\[
+  (z+|\mu|)^{12}\sum_{i=0}^R\binom{\pi(y)}i
+        \le (z+|\mu|)^{12}(R+1)y^R\ll X^{1/2},
+\]
+since $12/30+R/(1000L)<0.46$ for large $X$. This proves (10) without any equidistribution assertion for growing prime moduli.
+
+Given $Z=0$ in the model, the summands defining $W$ before centering are independent Bernoulli variables with the probabilities in $\mu$: $q\nmid c$ makes $-c$ a nonzero class. The centered twelfth moment is $O_c(L^6)$. Indeed each surviving term uses at most six distinct indices because a lone centered factor has zero expectation. An absolute moment of order at least two for each index is at most its success probability, by boundedness and variance. Summing over the finitely many partitions of twelve positions gives $O(\sum_{j=1}^6\mu^j)$. Also
+\[
+  \Pr(Z=0)=\prod_{q\le y}(1-1/q)\le
+              \left(\sum_{n\le y}1/n\right)^{-1}\ll L/\log X
+\]
+by expanding the reciprocal product. For the remainder, condition on any $R$ distinct primes up to $y$ dividing $n$. This sets the corresponding shift indicators to zero whenever present. The others are independent with total mean at most $\mu$. The uncentered twelfth moment is $O_c(L^{12})$ by the same partition argument allowing singletons, and subtracting $\mu$ preserves this bound. Thus
+\[
+ \mathbb E\left[W^{12}\binom ZR\right]
+   \ll_c L^{12}\frac{(\sum_{q\le y}1/q)^R}{R!}
+   \ll_c L^{12}\left(\frac{e(L+O(1))}{R}\right)^R
+   \ll_c (\log X)^{-3}.
+\]
+Here $R!\ge(R/e)^R$ follows by integrating $\log t$. Together these estimates give $\sum_{y<p\le X}W(p)^{12}\ll_c XL^7/\log X$. At most $O_c(X/((\log X)L^2))$ primes have $|W|>L^{3/4}$. On $X/2<p\le X$ at most 31 distinct divisors of $p+c$ can exceed $z$ if they are prime, and $L_p=L+O(1)$. Summing the exceptional reciprocal mass over $X=2^j$ costs $O_c(\sum_{j\ge3}1/(j(\log j)^2))$, which converges. This proves (9).\done
+
+\lb{Check of (8).} \texttt{profiles.py} compares the exact binomial formula with enumeration of all reduced ratios for six shifts and 1,181 primes up to $10^5$. All 7,086 decisions agreed. There were 1,984 squarefree extremal ratios at $c=7$, 171 at $c=11$, and none at $19,23,27,31$. This checks (8), and is far too small a range to evaluate the asymptotic (6).
+
+{\small Further context: \href{https://doi.org/10.1112/plms/s3-59.2.209}{Additive and Multiplicative Functions on Shifted Primes} (1989) and X. Jiang, \href{https://arxiv.org/abs/2609.09204}{Counting Type I and Type II solutions} (2026 preprint). Here we count support-minimal ratios at one prescribed denominator.}
+\end{document}
