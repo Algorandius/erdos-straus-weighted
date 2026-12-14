@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{20,42,62}
+\definecolor{sea}{RGB}{0,99,97}
+\definecolor{muted}{RGB}{66,87,102}
+\pdfinfo{/Title (Composite shifts and finite search barriers in the Erdos-Straus equation) /Author (Research note)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}{\color{sea}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}NUMBER THEORY \quad / \quad RESEARCH NOTE II}
+\fancyhead[R]{\small\sffamily\color{muted}14 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Erd\H{o}s--Straus \quad / \quad Composite shifts and finite searches}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[2]{\par{\color{sea}\sffamily\bfseries\large #1}\par\vspace{-2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1}\par}
+\newcommand{\lb}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\proof}{\textit{Proof.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cq}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\pp}{\pmod}
+\newcommand{\smallref}[2]{\textbf{\color{sea}[#1]}\enspace #2\par}
+\linespread{1.08}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{25}\selectfont Composite shifts and finite search barriers\\in the Erd\H{o}s--Straus equation\par}
+\vspace{3pt}
+{\large\color{sea}A follow-up on primes $p\equiv1\bmod24$\par}
+\lb{Status.} This is an AI-assisted research note. The universal assertion remains unproved. We distinguish the need for more prime factors in a search from the absence of a decomposition. We give examples where a search fails and exhibit the decomposition it misses.
+
+\sub{A sequence of smaller questions}
+\lb{1. Which shifts matter?} For a prime $p\equiv1\pmod{24}$, set
+\[
+     x_c=(p+c)/4,\qquad N_c=p x_c,\qquad c=3,7,11,\ldots,p-2 .
+\]
+Page 2 reduces the problem exactly to finding a signed product equal to $-1$ at one such shift. A shift need not be prime.
+
+\lb{2. Can we recognize success without full enumeration?} Page 3 uses a divisor of $x_c$ twice in the analysis, first directly and then through its complementary factor. This gives an exact criterion at $c=15$ and conditional classifications at $39$ and $55$.
+
+\lb{3. How long can a minimal certificate be?} For $c$ with at least two distinct prime factors put $s=\varphi(c)/4$. Pages 4--6 prove that a minimal signed product uses at most $s+1$ prime copies, classify equality and count the dominant configurations when the quotient by $\{\pm1\}$ is cyclic.
+
+\lb{4. Can different shifts be combined?} Page 7 proves a correlation inequality for finite searches after conditioning on shared congruences. An explicit counterexample explains why the conditioning cannot just be dropped.
+
+\lb{5. Is one small quadratic nonresidue enough?} Pages 8--10 show a limitation. Even with a fixed least nonresidue, a search with any preassigned bounds on shifts and prime factors can miss infinitely many soluble primes. The statement includes the distinguished factor $p$ in the search. A separate construction gives a 342-digit certified example with least nonresidue 19.
+
+\lb{6. How many inputs can be missed?} Pages 11--12 give a quantitative result. For each $0<\eta<1$, at least $X^{1-\eta}$ primes in $(X/2,X]$ can escape both cutoffs of size $\lfloor\delta(\eta)\log X\rfloor$ even while admitting prescribed solutions. Page 13 proves a matching upper and lower growth order for minimal counts at every fixed shift. Pages 14--15 give the tests, comparisons and open questions.
+
+\sub{Prerequisites}
+The first note in this repository is cited as [I]. We use its proofs of quadratic reciprocity and cyclicity for odd prime powers (p.~9), Dirichlet's progression estimate (p.~10), and the prime-factor concentration lemma (pp.~12--13). Theorem 7 also uses the external prime distribution theorem cited on page 12.
+
+\newpage
+\sect{01}{The exact decision problem}
+
+\lb{Proposition 1 (standard reduction).} The equation $4/p=1/x+1/y+1/z$ with $p\equiv1\pmod{24}$ prime is soluble if and only if for some $0<c<p$, $c\equiv3\pmod4$, there are positive integers $A,B$ such that
+\[
+                 AB\mid N_c,\qquad c\mid A+B. \tag{1}
+\]
+One may require $\gcd(A,B)=1$. We do not require $x_c$ to be the smallest denominator in a constructed solution.
+
+\proof Sort any solution as $x\le y\le z$. Clearly $p/4<x\le3p/4$. Suppose $x>p/2$. Then $y<p$, since otherwise the sum would be less than $4/p$. Clearing denominators forces $p\mid z$, say $z=kp$, and
+\[
+             (4k-1)xy=kp(x+y).
+\]
+Thus $p\mid4k-1$. Since $p\equiv1\bmod4$, its positive cofactor is $3\bmod4$, so $4k-1\ge3p$. But $x\le2kp/(4k-1)\le p/2+1/6$, impossible for an integer $x>p/2$. Hence $x\le(p-1)/2$ and $c=4x-p$ lies in the stated range.
+
+With $N=N_c$ the remainder after $1/x_c$ is $c/N$. The equation factors as $(cy-N)(cz-N)=N^2$, with both factors positive. Take $D=cy-N$ and reduce $D/N=A/B$. The exponents of primes of $D/N$ lie between $-v_q(N)$ and $v_q(N)$, so $AB\mid N$. Since $\gcd(N,c)=1$, $D\equiv-N\bmod c$ gives $A+B\equiv0\bmod c$. Conversely
+\[
+            y=\frac{N}{B}\frac{A+B}{c},\qquad
+            z=\frac{N}{A}\frac{A+B}{c}                    \tag{2}
+\]
+are positive integers and $1/y+1/z=c/N$. Cancelling any common divisor of $A,B$ preserves (1) since that divisor is a unit modulo $c$.\done
+
+\sub{Two ways to use the factorization}
+A prime copy means one occurrence in a prime factorization, with repeated copies distinguished when making selections. Give every copy in $N$ exponent $-1,0$ or $1$. The resulting product modulo $c$ should be $-1$. This is equivalent to (1), since inverses exist and opposite copies cancel. The factors of $x_c$ alone can suffice. The other possibility uses $p$ as well, exactly once. A successful sublist is \emph{minimal} if no proper sublist works in any orientation.
+
+For a fixed pair $A,B$ with $AB\mid x_c$, a successful shift must satisfy $c\equiv-p\bmod 4AB$ and $0<c\le A+B\le AB+1$. Since $AB+1<4AB$, at most one such shift exists. This separates some candidate pairs across shifts but does not separate the events of success.
+
+\sub{One infinite family by hand}
+Take $A=17,B=38,c=55$ and $k=3t+2$ with $t\ge0$. Whenever $p=2584k-55=7752t+5113$ is prime, $p\equiv1\bmod24$ and (2) gives
+\[
+      \frac4p=\frac1{646k}+\frac1{17kp}+\frac1{38kp}.
+\]
+Indeed $17+38=55$ and $17\cdot38=646$. Since $\gcd(5113,7752)=1$, [I, p.~10] gives infinitely many such primes. This illustrates the standard construction.
+
+\newpage
+\sect{02}{Using a factor and its complement}
+
+\lb{Proposition 2.} Let $G=(\Z/c\Z)^\times$ and let $H$ be an index-two subgroup excluding $-1$. Choose $D\mid x_c$ all of whose prime factors lie in $H$. Let $T$ be the set of signed products of the prime copies in $D$, including the empty product. If
+\[
+                       T\ \cup\ (4D)^{-1}T=H,             \tag{3}
+\]
+then failure occurs precisely when every prime factor of $x_c$ belongs to $H$.
+
+\proof If all factors of $x_c$ are in $H$, then so is $p\equiv4x_c$ since squares belong to $H$. Conversely let $q=-h\bmod c$ be an outside factor of $x_c/D$, where $h\in H$. If $h\in T$ use $qh^{-1}$. Otherwise $4Dh\in T$. Use the signed product
+\[
+                 \frac{x_c/D}{q p}\cdot(4Dh)\equiv-1\bmod c.
+\]
+In this display the first factor uses the integer $(x_c/D)/q$ and the inverse of $p$. The second uses a representation in $T$ on separate copies. Both choices are legal and give $-1$.\done
+
+\lb{Corollary 2.1.} Suppose $H=\langle 2\rangle$ has order $m=\varphi(c)/2$ and excludes $-1$. Let $2^k\mid x_c$, $k\ge1$. If $3k+3\ge m$, the criterion is exact.
+
+\proof Take $D=2^k$. In exponents of 2 the two sets in (3) give the intervals $[-k,k]$ and $[-2k-2,-2]$. For $k\ge1$ their union consists of $3k+3$ consecutive integers, hence covers all of $C_m$ under the stated bound. If $3k+3<m$, the residue $k+1$ is missing. For the formal list consisting of $k$ twos, $q\equiv-2^{k+1}$ and $p\equiv4Dq$, a product outside $H$ must use exactly one of $p,q$. Neither can be cancelled to $-1$ by the twos. This is sharpness for formal residues only.\done
+
+\begin{center}\begin{tabular}{rrrrrr}
+\toprule
+$c$ & $m$ & Minimum $k$ & Direct & Complement & Miss\\
+\midrule
+15&4&1&6047&1107&2578\\
+23&11&3&1094&763&573\\
+39&12&3&1039&681&738\\
+55&20&6&121&47&140\\
+\bottomrule
+\end{tabular}\end{center}
+For each row, repeated multiplication by 2 verifies the order and the exclusion of $-1$. Counts use eligible $p\le10^6$, all available twos and the smallest outside prime. A direct route is tried first. At $c=15$ every target prime qualifies since $p+15\equiv0\bmod8$. In particular failure is exactly the condition that every prime dividing $(p+15)/4$ is in $\{1,2,4,8\}\bmod15$. For $p=73$ the complementary route uses $2/p\equiv-1\bmod15$.
+
+\newpage
+\sect{03}{A bound from involutions}
+
+Assume throughout pages 4--6 that $c\equiv3\pmod4$ has at least two distinct prime factors. Write $G=(\Z/c\Z)^\times$, $\tau=-1$, $B=G/\langle\tau\rangle$ and $|B|=2s$, where $s=\varphi(c)/4\ge2$. Indeed $c$ has an odd number of prime factors $3\bmod4$ counted with multiplicity, and the two smallest possible distinct odd primes already give $\varphi(c)\ge8$. A prime divisor $3\bmod4$ makes $\tau$ a nonsquare in $G$. Its Legendre character splits $G$ as $\langle\tau\rangle\times B$, since its kernel maps bijectively onto $B$. We write $G$ multiplicatively and $B$ additively.
+
+\lb{Theorem 3.} Every inclusion-minimal signed product giving $\tau$ has length
+\[
+                 L\le s+1=\varphi(c)/4+1.                \tag{4}
+\]
+For any subgroup $K\le B$ of order $d$ with $2K=0$ one also has $L\le2s/d+d-1$. In particular three or more distinct prime factors of $c$ give $L\le s/2+3$.
+
+\proof Orient all selected entries so their product is $\tau$. Their images in $B$ sum to zero, and no nonempty proper subsum vanishes. Otherwise that sublist or its complement already has product $\tau$.
+
+Fix a nonzero involution $h\in B$. There can be at most one unordered complementary pair of index sets with projected sum $h$. Suppose two such sets $I,J$ are neither identical nor complementary. They cannot be nested or disjoint, since a nonempty proper difference or union would sum to zero. Their union cannot be the full list either, by applying disjointness to the complements. The four parts of their Venn diagram are therefore nonempty. The products on $I\setminus J$ and $J\setminus I$ have equal projections. They must be equal in $G$, since a ratio $\tau$ gives a shorter witness. Comparing $I$ with the complement of $J$ gives the same conclusion for the intersection and the outside part. The full product would be a square, impossible.
+
+In any order, take the $L$ partial sums from the empty prefix up to length $L-1$. They are distinct. Each pair with difference $h$ determines two complementary arcs of the circular list with sum $h$. Distinct pairs of endpoints give different partitions. Thus at most one pair of partial sums differs by $h$. Partition these points into cosets of $K$ with occupancies $n_i$. Then
+\[
+          \sum_i\binom{n_i}{2}\le d-1,\qquad
+          L\le\sum_i\left(1+\binom{n_i}{2}\right)\le2s/d+d-1 .
+\]
+Taking $d=2$ proves (4), since a group of even order has a nonidentity self-inverse element by pairing inverses. Each odd prime-power component contributes two square roots of 1 by cyclicity. The splitting gives $|B[2]|=2^{\omega(c)-1}$, with $\omega$ counting distinct prime factors. Thus $d=4$ is available if $\omega(c)\ge3$.\done
+
+\newpage
+\sect{04}{Which lists attain the bound?}
+
+\lb{Theorem 4.} The length $s+1$ can occur for residue lists exactly when $B$ is cyclic. Let $h$ be its unique nonzero involution. In a successful orientation every extremal list has the following form, up to permutation.
+\[
+ w,\quad \underbrace{u,\ldots,u}_{s-j},\quad
+       \underbrace{uw,\ldots,uw}_{j},\qquad w^{j+1}u^s=\tau . \tag{5}
+\]
+Here $w$ projects to $h$, and $u$ projects to a generator of $B/\langle h\rangle$. Conversely (5) always gives a minimal list. At this stage we are classifying residues, without imposing that they divide a particular prime input.
+
+\proof If $L=s+1$, every ordering has two partial sums differing by $h$ for each nonzero involution $h$, by pigeonhole in the $s$ cosets of $\langle h\rangle$. By page 4, a single complementary partition must therefore be consecutive in every circular order. One side is a singleton, since otherwise two chosen members of each side could be alternated. Thus $h$ occurs as one entry.
+
+There is only one nonzero involution. Indeed if three distinct primes divide $c$, then $s\ge(2\cdot4\cdot6)/4=12$ and the $d=4$ bound is strictly smaller than $s+1$. With two distinct primes the formula for $|B[2]|$ gives uniqueness. Remove the entry $w$ projecting to $h$. The remaining $s$ entries sum to zero modulo $\langle h\rangle$ with no proper nonempty zero subsum. A sum 0 in $B$ contradicts minimality, and a sum $h$ contradicts uniqueness of the partition. Their first $s$ partial sums in the quotient exhaust its $s$ elements. Swapping neighbors in any order changes at most one partial sum, so changes none. All entries there coincide and generate the quotient.
+
+Lift this generator to $B$. Its order is $s$ or $2s$. If the order is $s$ and $s$ is even this would give another involution, since the lift generates a subgroup disjoint from $\langle h\rangle$. For odd $s$ adding $h$ to a lift of order $s$ gives order $2s$. Hence $B$ is cyclic.
+
+The remaining entries in $G$ have ratios in $\{1,w,\tau,\tau w\}$, since $w$ is an involution by the splitting. A ratio $\tau$ gives a shorter pair and a ratio $\tau w$ gives a shorter triple when $s>2$. For $s=2$ a ratio $\tau w$ would give total product $\tau u^2$, forcing $u^2=1$ although its image in $B=C_4$ has order four. This proves the asserted form.
+
+Conversely a signed sublist giving $\tau$ must use the $s$ ordinary entries with net exponent divisible by $s$. Net exponent zero gives only $1$ or $w$, and net exponent $\pm s$ uses all $s$ in a common orientation. Their product alone is $\tau w$, so $w$ is needed. Existence when $B$ is cyclic follows from the explicit choices on page 6.\done
+
+\newpage
+\sect{05}{Counting extremal completions}
+
+Assume $B=C_{2s}$ and identify $G=C_2\times C_{2s}$ additively with $\tau=(1,0)$. A pattern consists of the distinguished class $w$ and two inverse pairs $U=\{\pm u\}$, $V=\{\pm(u+w)\}$, with the parity of the number of entries chosen from $V$ as required by (5). Simultaneous reversal is counted just once.
+
+\lb{Pattern count.} There are $\varphi(s)$ patterns. For even $s$, any lift of a generator of $C_s$ has odd second coordinate, so $su=(0,s)$. This forces $w=(1,s)$ and $j$ even. For $s>2$ there are $\varphi(s)/2$ generator pairs. The four lifts of a chosen generator break into two pairs under addition of $w$, giving two patterns per generator pair. For $s=2$ the four lifts form two inverse pairs, interchanged by $w$, and the single pattern takes both ordinary terms from the same inverse pair. For odd $s$, either lift $w$ of $h$ works. Of the four lifts of a chosen generator there is exactly one with $su=\tau$, since multiplication by $s$ fixes the four elements killed by 2. Its partner $u+w$ has $s(u+w)=\tau+w$ and $j$ must be odd with the first convention. The other two lifts cannot satisfy (5). Again there are $\varphi(s)$ patterns. These choices also prove existence, using $j=0$ for even $s$ and $j=1$ for odd $s$.
+
+\lb{Corollary 4.1.} Let $M_c(p)$ count unordered completions minimal under deletion of prime copies from the support of the reduced ratio $y/z$, as in [I]. For a fixed shift as above and $L_p=\log\log p$, outside an exceptional set of primes with convergent reciprocal sum,
+\[
+ M_c(p)=\frac{\varphi(s)}{4s^{s+1}s!}\,L_p^{s+1}
+                       \left(1+O_c(L_p^{-1/4})\right).    \tag{6}
+\]
+\proof Let $n_T$ count distinct primes of $N_c$ in residue set $T$. For each pattern the number of squarefree extremal supports is
+\[
+         n_{\{w\}}\sum_{j\ {\rm allowed}}\binom{n_U}{s-j}\binom{n_V}{j}.
+\]
+Each support produces exactly \emph{two} unordered ratios. For $s>2$ the common projected generator fixes every ordinary orientation up to simultaneous reversal. For $s=2$ the two terms orient to the same element. In both cases the prime in class $w$ may independently occur in either numerator or denominator. Unique factorization separates the ratios. A support determines its pattern by its involution and any ordinary inverse pair.
+
+By [I, Lemma 3], each class has $L_p/(4s)+O_c(L_p^{3/4})$ primes, since passing from $p+c$ to $N_c$ changes at most 2 and $p$ as prime factors. The parity sum of binomial coefficients is $2^{s-1}$. Thus each pattern contributes to the leading term twice $L_p/(4s)$ times $(L_p/(2s))^s 2^{s-1}/s!$. Shorter and repeated supports give $O_c(L_p^s)$ ratios by (4), as there are only $O_c(L_p)$ distinct primes to choose from. This gives (6).\done
+
+\newpage
+\sect{06}{Coupling shifts at a finite cutoff}
+
+Fix distinct shifts $c_i$ and finite caps on copies of a finite set of primes $q$ in $x_i=(p+c_i)/4$. We allow the distinguished factor $p$ as well. Ignore finitely many inputs $p$ below the shifts or the prime cutoff. For each shift let $E_i$ mean that the allowed copies fail to give a signed witness. Use relative Dirichlet density among primes $p\equiv a\bmod M$, $\gcd(a,M)=1$, $a\equiv1\bmod24$, where
+\[
+        \operatorname{lcm}\big(24,\ c_i,\ |c_i-c_j|:i\ne j\big)\mid M.
+\]
+More explicitly the list for the least common multiple contains 24, every shift, and every positive difference. Write $\Pr$ for this finite congruence model. The progression estimate in [I, p.~10] and the Chinese remainder theorem give equal weights on all reduced lifts of the base class.
+
+\lb{Theorem 5.} Under the stated conditioning,
+\[
+                     \Pr\left(\bigcap_i E_i\right)\le\prod_i\Pr(E_i).       \tag{7}
+\]
+\proof The residues of the distinguished $p$ are fixed. For a given prime $q$ let $e=v_q(M)$. Before applying its cap, shift $i$ has a deterministic lower count $\min(v_q(a+c_i),e)-v_q(4)$, nonnegative even at 2. Cap this baseline too. A positive increment above it requires $q^{e+1}\mid p+c_i$. Two shifts cannot have positive increments in the same row, because $v_q(c_i-c_j)\le e$. The rows are independent by the Chinese remainder theorem, taking sufficiently high prime powers to decide all capped counts.
+
+For increasing functions $f,g$ of disjoint groups of coordinates in one row, $(f-f(0))(g-g(0))=0$ and both differences are nonnegative. Thus the covariance is nonpositive. The same holds for two decreasing functions by negation. The property persists for independent rows. Condition on the last row, apply the preceding rows' inequality, then apply the last row's inequality to the two conditional means. Those means retain monotonicity and disjoint dependence. Each failure indicator is decreasing in the available copies. A product of such indicators is decreasing as well, so induction gives (7).\done
+
+\lb{A strict example.} With $p\equiv1\bmod168$, shifts 3 and 7 and one copy each of $2,3,5$ when available, only 5 can help. It works at 3 if $p\equiv2\bmod5$, and at 7 if $p\equiv3\bmod5$ since $5/2\equiv-1\bmod7$. Thus the joint failure probability is $1/2<9/16$.
+
+\lb{Why the differences matter.} Keep those caps and take $p\equiv409\bmod552$ with shifts 3 and 23. The base fixes both shifts but misses the shared prime 5 of their difference. Modulo 23 the residues $2$, $3$ and $p\bmod23=18$ are squares, and $5p\equiv-1$. Both tests now succeed exactly for $p\equiv2\bmod5$. Joint failure is $3/4>9/16$. No independence claim for growing cutoffs follows from (7).
+
+\newpage
+\sect{07}{A barrier even with a small nonresidue}
+
+\lb{Theorem 6.} For every sufficiently large prime $q$, and for any finite integers $C,Y\ge q$, there are infinitely many primes $p\equiv1\bmod24$ with the following properties.
+\begin{enumerate}
+\item The least positive quadratic nonresidue modulo $p$ is exactly $q$.
+\item At every shift $c\equiv3\bmod4$ with $0<c\le C$, no witness in (1) has all its prime factors in $\{p\}\cup\{r:r\text{ prime},\ r\le Y\}$.
+\item Every one of those shifts nevertheless has a witness using a single prime larger than $Y$, distinct from $p$. Also, a shift larger than $C$ has a witness using just $p$.
+\end{enumerate}
+The prime $q$ can be fixed first, independently of both bounds. The input $p$ varies with the bounds. A witness's prime factors here are those of the reduced ratio product $AB$, not all factors of the denominators.
+
+\sub{Two families of residues to avoid}
+For $Q=q^e$, $e\ge1$, call the following residues modulo $Q$ bad. All parameters in these definitions are positive integers.
+\[
+\begin{array}{ll}
+\mathrm{I}. & -(4abk-1)\quad\text{if } Qa+b=t(4abk-1),\\[2pt]
+\mathrm{II}.& -b/a\quad\text{if } Qc_0=4abk-1,\quad c_0\mid a+b,\quad q\nmid ab .
+\end{array}
+\]
+The labels refer only to this list, not to the classical types of decompositions.
+
+\lb{Lemma 6.1.} The numbers of bad residues of the two kinds are respectively $O_\eps(Q^{1/2+\eps})$ and $O_\eps(Q^{2/3+\eps})$, uniformly in $q,e$.
+
+\proof We use two elementary estimates. At most $T(1+\log T)$ ordered positive pairs have product at most $T$, by summing $T/j$. For any $\delta>0$, the divisor count satisfies $d(n)\ll_\delta n^\delta$. Indeed $v+1\le2^v\le r^{\delta v}$ at prime powers $r^v$ with $r\ge2^{1/\delta}$. For each smaller prime the ratios $(v+1)/r^{\delta v}$ have finite supremum. Multiply the bounds. Below we can take $\delta$ sufficiently small and absorb logarithms in $Q^\eps$.
+
+For I, $4abkt=Qa+b+t$ is symmetric in $b,t$. Count tuples with $b\le t$ and double. Set $d=4bkt-Q=(b+t)/a>0$. Then $2abkd\le4bkt=Q+d$, so $abkd\le Q$. Either $ak\le\sqrt Q$ or $bd\le\sqrt Q$. For fixed $a,k$ in the first range use
+\[
+               (4akb-1)(4akt-1)=4a^2kQ+1\le4Q^2+1.
+\]
+Each divisor pair determines $b,t$. For fixed $b,d$ in the second range, $4bkt=Q+d$ determines $kt$ and $a=(b+t)/d$. The two estimates give the first bound.
+
+\newpage
+\sect{08}{Counting and excluding both mechanisms}
+
+For II put $t=(a+b)/c_0$, so $4abkt=Q(a+b)+t$. Count with $a\le b$ and double, as swapping the pair can change the residue. Dividing by $b$ gives $4akt\le2Q+t/b\le2Q+akt$. Hence $akt\le2Q/3$ and at least one of $ak,kt,at$ is at most $Q^{2/3}$.
+\begin{itemize}
+\item Fix $a,k$ with small product. Then $c_0\mid4ka^2+1$ by $b\equiv-a\bmod c_0$. Each $c_0$ determines $b,t$ through $4abk=Qc_0+1$.
+\item Fix $k,t$ with small product. Expansion gives
+\[
+                 (4akt-Q)(4bkt-Q)=Q^2+4kt^2.
+\]
+Both factors are positive, since $(4akt-Q)b=Qa+t$ and likewise with $a,b$ exchanged. A divisor pair determines $a,b$.
+\item Fix $a,t$ with small product. The positive divisor $4akt-Q$ of $Qa+t$ determines $k,b$.
+\end{itemize}
+Each integer being factored is at most $5Q^2$. The estimates on page 8 prove the second bound.\done
+
+\sub{Proof of Theorem 6}
+Take $\eps=1/12$ in Lemma 6.1. The sum over all $e\ge1$ of the proportions of bad residues modulo $q^e$ is $O(\sum_{e\ge1} q^{-e/4})=o(1)$ as $q\to\infty$. Fix $q$ sufficiently large to make this less than $1/8$. Choose $E$ with $C/q^E<1/8$. Among all classes modulo $q^E$, the fraction nonsquare and nonzero modulo $q$ is $(q-1)/(2q)$. Lift the bad classes through level $E$ and exclude also $-c$ for $1\le c\le C$. By the union bound there remains a nonsquare class $v$ modulo $q$ lifted to a class modulo $q^E$ avoiding these exclusions.
+
+Require $p\equiv v\bmod q^E$, $p\equiv1\bmod24$, and $p\equiv1\bmod r^{F_r}$ for every prime $r\le\max(C,Y)$ except $q$, taking $r^{F_r}>4(C+1)$. These congruences are compatible and reduced. Quadratic reciprocity, including the supplement for 2, gives $(q/p)=(p/q)=-1$ and $(r/p)=1$ for every smaller prime. Multiplicativity gives the assertion for every positive integer below $q$.
+
+Take $p>\max(C,Y)$. For any such $c$ and a hypothetical restricted ratio, remove the occurrences of $p$ and $q$ from $A,B$, leaving $a,b$. We have $ab\mid x_c$. For each $r\mid ab$, $v_r(p+c)=v_r(1+c)$ since $r^{F_r}>1+c$. The same holds at 2 whether or not $2\mid ab$. Therefore $4ab\mid c+1$, say $c=4abk-1$. In particular $a+b\le ab+1<c$.
+
+\newpage
+\sect{09}{Closing the obstruction and escaping it}
+
+\lb{Case $q\nmid c$.} Here $p\equiv1\bmod c$, so the distinguished $p$ can be erased from the ratio congruence. A factor $q$ must occur since $a+b<c$. By coprimality of the ratio it occurs on only one side. Orient that side first and write $Qa+b=tc$, where $Q=q^e$ is the power used. Then $p\equiv-c\bmod Q$ since $Q\mid x_c$. We have $e<E$ by the exclusion of $-c\bmod q^E$, contradicting the exclusion of bad residues I.
+
+\lb{Case $q\mid c$.} Now $q\nmid x_c$, and $p$ must occur since $a+b<c$. Orient to have $pa+b\equiv0\bmod c$. Write $c=Qc_0$ with $Q=q^e$ the exact power of $q$ dividing $c$. Here $e<E$. Since $p\equiv1\bmod c_0$ we have $c_0\mid a+b$. Also $p\equiv-b/a\bmod Q$, contradicting the exclusion of bad residues II.
+
+\lb{Constructing solutions anyway.} For each allowed $c\le C$, choose a different prime $r_c>\max(C,Y)$ with $r_c\equiv-1\bmod c$. Also choose a different prime $r_0>\max(C,Y)$ with $r_0\equiv3\bmod4$. These choices exist by [I, p.~10]. Append
+\[
+              p\equiv-c\pmod{r_c},\qquad p\equiv-1\pmod{r_0}.
+\]
+All the added moduli are coprime to the original ones, and the residues are units. The Chinese remainder theorem and the same progression result give infinitely many primes $p$ greater than all chosen moduli. Now $A=r_c,B=1$ works at $c$, and $A=p,B=1$ works at $c=r_0$. This proves Theorem 6.\done
+
+\sub{An explicit variant without the distinguished factor}
+For the restricted search $AB\mid x_c$, the fixed value $q=11$ works for all bounds. Use $v=2\bmod 11^E$, a nonsquare modulo 11, and choose $11^E>C+2$. Case II cannot arise. In case I we would have $Q\mid b+2t$. Yet for $l=\min(b,t)$ and $h=\max(b,t)$, the equation $4abkt=Qa+b+t$ gives $(4l-1)h\le Q+l$. If $l=1$, then $b+2t\le2(Q+1)/3+1<Q$. If $l\ge2$, then $h\le(Q+2)/7$ so $b+2t<Q$ again.
+
+This explicit argument cannot just erase the distinguished prime in case II. With the same congruences and $C,Y\ge143$, the shift $143=11\cdot13$ permits $A=9p,B=4$. Indeed $36\mid x_{143}$ by $p\equiv1\bmod144$, and $9p+4$ is divisible by both 11 and 13. This is why two separate counts were needed.
+
+\newpage
+\sect{10}{Logarithmic cutoffs and prescribed solutions}
+
+\lb{Theorem 7.} Fix $0<\eta<1$. There are constants $\delta>0$ and $q_0$ such that for all sufficiently large $X$ the following holds. Put $T=\lfloor\delta\log X\rfloor$. Choose any prime $q_0\le q\le T$ and any list of $J\le T/\log T$ shifts $c_j\equiv3\bmod4$ in $[1,T]$. Repetition is allowed. Assign any unit $g_j\bmod c_j$ to each occurrence. At least $X^{1-\eta}$ primes $p\in(X/2,X]$ satisfy all the following conditions simultaneously.
+\begin{enumerate}
+\item $p\equiv1\bmod24$ and its least positive quadratic nonresidue is $q$.
+\item At \emph{every} allowed shift through $T$, each reduced witness in (1) must use a prime factor exceeding $T$ other than $p$.
+\item There are distinct primes $r_j>T$ with $r_j\mid x_{c_j}$ and $r_j\equiv g_j\bmod c_j$. For $g_j=-1$ this gives a solution with $A=r_j,B=1$. There is also a shift $c>T$ with $A=p,B=1$.
+\end{enumerate}
+The prime set may depend on the list, the units and $q$. Taking all $g_j=-1$ and the shifts in order gives solutions on an initial segment. The assertion gives no positive proportion and $\delta$ depends on $\eta$.
+
+\proof Use the construction on pages 8--10 with $C=Y=T$ and the least permissible exponents $E,F_r$. We first bound the modulus. Put $\vartheta(u)=\sum_{r\le u}\log r$ over primes. Each prime $n<r\le2n$ divides $\binom{2n}n\le4^n$. Summing at powers of two up to the next power above $T$ gives $\vartheta(T)=O(T)$. Consequently the number of primes through $T$ is at most $\sqrt T+2\vartheta(T)/\log T=O(T/\log T)$. Each power $r^{F_r}\le4r(T+1)$ and $q^E\le8qT$ has logarithm $O(\log T)$. Together the base congruences have modulus at most $\exp(O(T))$ uniformly in $q$.
+
+Let $H$ be the least power of two exceeding $4T+16$. For $1\le j\le J$, choose primes
+\[
+   r_j\equiv g_j\bmod c_j,\qquad r_j\equiv2T+2j+1\bmod H,
+   \qquad\text{and separately}\qquad r_0\equiv-1\bmod H.
+\]
+The displayed residues modulo $H$ are distinct odd integers above $T$ and below $H$, using $H-1$ for the last residue. All combined classes are reduced since $c_j$ is odd. By the progression bound proved from an external theorem on page 12, all these primes can be chosen at most $T^{O(1)}$ since $Hc_j=O(T^2)$.
+
+Append $p\equiv-c_j\bmod r_j$ for each $j$, and $p\equiv-1\bmod r_0$. This gives a reduced class of modulus $D$ with $\log D\le KT$ for an absolute $K$, since the added cost is $O((J+1)\log T)=O(T)$. For $p\in(X/2,X]$ all chosen primes are smaller than $p$ for large $X$. The arguments of Theorem 6 prove all three properties, with the last shift $c=r_0$. Indeed $r_j\mid p+c_j$ and $r_j$ is odd, so $r_j\mid x_{c_j}$.
+
+\newpage
+\sect{11}{Counting the primes in the construction}
+
+\lb{Analytic input.} We invoke \href{https://arxiv.org/pdf/2108.10878}{Thorner--Zaman, \emph{Refinements to the prime number theorem for arithmetic progressions}}, Theorem 1.1 and equations (1.2), (1.7) in arXiv:2108.10878v2. This is an external, unconditional theorem. We detail the deduction needed here.
+
+\lb{Progression bound.} There is an absolute $b>0$ such that for large $X$, $2\le D\le X^b$ and $\gcd(a,D)=1$, the number of primes $p\equiv a\bmod D$ in $(X/2,X]$ is
+\[
+                         \gg \frac{X}{D^{3/2}\log X}.                 \tag{8}
+\]
+\proof In the cited theorem take $h=X/2$ and $\eps=1/100$. The factor $\lambda$ there equals 1 in the absence of the exceptional real zero $\beta$. Otherwise (1.2) and (1.7) of that paper yield $1-\beta\gg D^{-1/2}$ and $\lambda\gg\min(1,(1-\beta)\log X)\gg D^{-1/2}$. Thus for $b\le1/20$,
+\[
+    \lambda h/\varphi(D)\gg X D^{-3/2}\ge X^{37/40}.
+\]
+For large $X$ this exceeds $X^{32/37+\eps}$, meeting the hypothesis for both values of their exponent. The theorem gives a sum of $\log p$ equal to $\lambda h/\varphi(D)$ with relative error at most
+\[
+        C_1\exp\left(-\frac{C_2\log X}{\log D+(\log X)^{1/2}}\right)
+\]
+for absolute positive constants, since $X/h=2$ and $(\log X)^{2/5}(\log\log X)^{1/5}=o((\log X)^{1/2})$. Decrease $b$ until $C_1\exp(-C_2/(2b))<1/2$. For sufficiently large $X$ the relative error is below $1/2$. Divide the resulting lower bound by $\log X$ to get (8).\done
+
+\lb{Completion of Theorem 7.} Taking $X=D^{2/b}$ in (8) yields the polynomial bound for the auxiliary primes on page 11, a form of Linnik's theorem. For the final class choose $0<K\delta<\min(b,\eta/3)$. Then $D\le X^{K\delta}$ and (8) gives $\gg X^{1-\eta/2}/\log X$ primes, hence at least $X^{1-\eta}$ for large $X$.\done
+
+\sub{Comparison with a Type II witness modulus}
+In \href{https://hexagonmath.org/pdf/2612.00878v1}{Murakami's notation}, a witness modulus $R\equiv3\bmod4$ requires $at\mid(R+1)/4$ and $R\mid pt+a$. Our construction also excludes these for $R\le T$. If $q\nmid R$ then $p\equiv1\bmod R$ and $a+t\le at+1<R$. If $q\mid R$, then $q\nmid at$ and $p\equiv1\bmod4at$, so $at\mid x_R$. After cancellation, $A=pt,B=a$ violates property 2. This deduction uses the chosen congruences. A general witness modulus and a shift with an unrestricted solution are different conditions.
+
+\newpage
+\sect{12}{The maximum order at every fixed shift}
+
+Fix $c\equiv3\bmod4$, $c>0$, and let $G=(\Z/c\Z)^\times$. Let $m=m(c)$ be the greatest length of a minimal successful list in $G$. It is at least 1 and at most $\varphi(c)/2$. Indeed the distinct partial sums argument on page 4 works in $G/\{\pm1\}$ for every $c$. Thus $m$ can be determined by a finite search. Let $W$ count ordered $m$-tuples of elements of $G$ whose product is $-1$ and whose proper sublists cannot reach $-1$ even with signs.
+
+\lb{Theorem 8.} For the unordered minimal count of page 6, every target prime $p>c$ satisfies
+\[
+                    M_c(p)\ll_c(\log p/\log\log p)^m.              \tag{9}
+\]
+For every $0<\eta<1$ the reverse bound, with a positive constant depending on $c,\eta$, holds for at least $X^{1-\eta}$ such primes in $(X/2,X]$ for all sufficiently large $X$. They can simultaneously satisfy properties 1 and 2 of Theorem 7 with any one permitted choice of $q$. Outside a set of primes whose reciprocals have finite sum,
+\[
+ M_c(p)=\frac{2^{m-1}W}{m!\,\varphi(c)^m}
+          (\log\log p)^m\left(1+O_c((\log\log p)^{-1/4})\right). \tag{10}
+\]
+
+\proof If $n$ distinct primes divide $N_c$, then $(n/2)^{n/2}\le n!\le N_c<p^2$. Thus $n\ll\log p/\log\log p$, by separating $n\le\sqrt{\log p}$ from the larger case and taking logs. At most $\sum_{i=1}^m(2n)^i$ lists of prime names and signs can occur, including repeats. This proves (9).
+
+Choose one tuple counted by $W$, orienting a longest successful list to see that $W>0$. Apply Theorem 7 at shift $c$ repeated $m d$ times, with $d=\lfloor T/(m\log T)\rfloor$. Request $d$ different prime factors for each of the $m$ entries. Choose one prime from each of these disjoint groups. Their product $A$ and $B=1$ work by (1) and are minimal by construction. Unique factorization gives $d^m$ different unordered ratios. Here $d\gg_{c,\eta}\log X/\log\log X$. In case (5) moving the prime of class $w$ to $B$ doubles the count since $w=w^{-1}$ and the other primes stay in $A$.
+
+For (10), first count ordered distinct prime choices with a sign for each. For each of $2^m$ sign vectors and each tuple counted by $W$, the required residue of each prime is fixed. By [I, Lemma 3] every position has $(\log\log p)/\varphi(c)+O_c((\log\log p)^{3/4})$ choices, even after removing earlier choices. Divide by $2m!$ for permutations and global reversal, which acts freely on the signs. Unique factorization precludes further coincidences. Shorter or repeated supports contribute $O_c((\log\log p)^{m-1})$ as on page 6.\done
+
+For prime powers $m=\varphi(c)/2$ by repeating a generator of $G$ until it first reaches $-1$. For the shifts in (5), $m=s+1$. Comparing (6) and (10) gives $W=\varphi(s)(s+1)2^s$, checked in \texttt{lengths.csv}. Other cases retain the implicit $m$.
+
+\newpage
+\sect{13}{Certificates and finite experiments}
+
+\lb{A 342-digit example.} The file \texttt{cutoff.json} stores the exact prime, progression index and primality bases. For primes $r\le400$, $r\ne19$, let $r^{f_r}$ be the first power exceeding 401 and let $M$ be their product. Take the least nonnegative simultaneous solution $P_0$ of
+\[
+  p\equiv1\bmod M,\quad p\equiv2\bmod19^3,\quad
+  p\equiv-3\bmod401,\quad p\equiv-1\bmod419.
+\]
+With $D=M\cdot19^3\cdot401\cdot419$, the certificate is for $p=P_0+221D$. The script verifies $M\mid p-1$ and $M^2>p$. For each $r\mid M$ it checks a base $a$ with $a^{p-1}\equiv1\bmod p$ and $\gcd(a^{(p-1)/r}-1,p)=1$. Thus for every prime divisor $l$ of $p$ the order of that base modulo $l$ contains the full $r$-part of $p-1$. Hence $M\mid l-1$ and $l>\sqrt p$, proving primality.
+
+Euler's criterion checks the least nonresidue 19. For every $c=3,7,\ldots,399$ the script removes all copies of primes up to 400 from $x_c$. Starting at 1 it multiplies the reachable residue set by all powers $q^j$ with $|j|$ at most the corresponding valuation. The factor $p$ has cap one. By induction this is the exact restricted search. All 100 sets omit $-1$. Formula (2) then checks $(c,A,B)=(3,401,1)$ and $(419,p,1)$. These are finite checks for $q=19$. We do not know whether 19 meets the threshold in Theorem 6.
+
+\lb{A 357-digit example.} For \texttt{planted.json}, add $p\equiv-15$ modulo each of 467, 557, 587, 617, 431 and 461, recompute the least representative and period, and take index 11. The first four primes are $2\bmod15$ and the last two are $11\bmod15$. For two of the former $u,v$ and one of the latter $w$, both $uvw/1$ and $uv/w$ give minimal ratios at 15 by (5). This yields $2\cdot2\binom42=24$ distinct completions using only these primes. Both examples pass the same primality and cutoff checks. Direct enumeration of $at\mid(R+1)/4$ also excludes every Type II modulus $R\le400$ as defined on page 12.
+
+\sub{Increasing the search range}
+The earlier ten-shift sample missed three primes. Short witnesses using only factors of $x_c$ are as follows. Each row satisfies $AB\mid x_c$ and $c\mid A+B$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule $p$ & $c$ & $x_c$ & $A$ & $B$ & $(A+B)/c$\\
+\midrule
+940801&15&235204&2&463&31\\
+496609&51&124165&19&1307&26\\
+532249&55&133076&17&38&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+We scanned $p\le10^7$, $p\equiv1\bmod24$, in increasing shifts until the first successful choice. The solver multiplies each divisor state by $1,q,q^2$ per prime copy $q$ in $N_c$, retaining one representative per residue. This reaches all divisors of $N_c^2$ modulo $c$ by induction. Multiplying a signed ratio by $N_c$ gives the target residue $-N_c$. All returned triples were checked by cross multiplication.
+
+Among 82,887 primes, 1,082 first hits were at composite shifts. Only $8{,}803{,}369$ survived through 59 and its first hit was at 107 with $A=1,B=18189$. This statistic refers solely to our sample.
+
+\newpage
+\sect{14}{What is proved and what remains}
+
+\lb{Structural checks.} \texttt{lengths.py} enumerates inverse classes, omitting 1 and the immediate target $-1$. It tracks the least number of copies reaching each residue. Once any sublist succeeds no proper extension can be minimal. For $c=15,35,39,51$ the search reaches the full extremal length. It found respectively $2,8,8,20$ inverse-class multisets of that length, exactly those given by (5). At $55,63,99,231$ the file distinguishes a shorter exhaustive range from tests of the predicted families.
+
+At $c=15$ we have $W=12$, so (10) gives $M_{15}(p)\sim(\log\log p)^3/64$ outside the stated exceptions. The distinguished involution is 11. The two ordinary inverse pairs are $\{2,8\}$ and $\{7,13\}$. The squarefree extremal ratio count is $2n_{11}(\binom{n_{\{2,8\}}}{2}+\binom{n_{\{7,13\}}}{2})$. Among 1,181 target primes through $10^5$ a separate enumeration confirmed all these counts, totaling 178. For $p=11953$ the support $\{2,11,17\}$ gives \emph{both} $374/1$ and $34/11$, illustrating the factor two in (6). The calculation checks the finite formula only.
+
+\sub{Where a universal proof would have to go further}
+Given a target prime, define $F_p(C,Y)$ to mean that some allowed shift $c\le C$, $c<p$, admits (1) using only $p$ and primes at most $Y$. This predicate is monotone. Proposition 1 makes $F_p(p-2,p)$ exactly equivalent to solvability. Theorem 6 precludes bounds depending only on the least nonresidue. Theorem 7 rules out all pairs of $o(\log p)$ bounds even at a fixed sufficiently large least nonresidue. Theorem 5 controls fixed congruence models. Uniform control of individual primes remains unresolved. A natural next problem is to find a deterministic rule relating a large factor of one $x_c$ to a witness at a different shift.
+
+\sub{Literature and attribution}
+{\small
+\smallref{I}{\href{https://github.com/Algorandius/erdos-straus-weighted/blob/main/note.pdf}{Weighted signed factorizations for a prescribed Erd\H{o}s--Straus denominator}, companion note. Its small-factor exclusion selected a progression separately. It did not prescribe a fixed least nonresidue.}
+\smallref{1}{\href{https://arxiv.org/abs/1107.1010}{Elsholtz--Tao} and \href{https://arxiv.org/abs/2608.24035}{Dahan} give background on counts, divisor tests and shifts. \href{https://arxiv.org/abs/2611.08717}{Dahan's composite witness sieve} concerns composite divisors. This note also varies the shift itself.}
+\smallref{2}{CENTL notes on \href{https://github.com/chasebryan/centl/blob/main/research/erdos-straus/HARD-SMOOTH-TYPEII-OBSTRUCTION.md}{small smooth factors} and \href{https://github.com/chasebryan/centl/blob/main/research/erdos-straus/EXTERNAL-NR-FACTOR-CYCLE.md}{external nonresidues}. See also \href{https://hexagonmath.org/pdf/2612.00878v1}{Murakami on Type II witness moduli}. \href{https://arxiv.org/pdf/2611.08717}{Dahan, Theorem 9.7(a)} already uses Linnik for a logarithmic lower bound on Type II witness sizes. His progression forces the least nonresidue to grow. Murakami treats much larger moduli under GRH. Our construction fixes the least nonresidue, treats both choices for including $p$ in (1), and prescribes solutions. We claim no improvement in their cutoff scales.}
+\smallref{3}{\href{https://doi.org/10.1214/aos/1176346079}{Joag-Dev--Proschan} on negative association and \href{https://arxiv.org/abs/1308.3316}{Marchan--Ordaz--Schmid} on plus-minus zero sums. Here the target is a prescribed involution. \href{https://aixiv.online/pdf/2611.00588}{Jiang's layer 15} uses $(15p+1)/4$. Our shift gives $(p+15)/4$.}
+}
+\smallref{4}{\href{https://arxiv.org/abs/1805.02945}{Elsholtz--Planitzer} obtain large counts for unrestricted representations. Theorem 8 counts only deletion-minimal ratios at a prescribed first denominator.} The arguments are presented for scrutiny. Neither originality nor independent peer review is claimed. No general solution is claimed.
+\end{document}
