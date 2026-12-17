@@ -1,6 +1,14 @@
 # Weighted signed factorizations for a prescribed Erdős–Straus denominator
 
-**Research notes · 14 December 2026 · The full conjecture remains open.**
+**Research notes · Updated 17 December 2026 · The full conjecture remains open.**
+
+## Checkpoint · Transferring a failure at 67
+
+[Proof and exact scope](SHIFT_67.md) · [13-row enumeration](classification67.csv) · [Reproduce the classification](classify67.py)
+
+For primes on the progression $p=2041+26040m$, the note classifies two restricted fixed-shift tests. Three useful sufficient divisors of $(p+67)/4$ are 53, 313 and $28453=37\cdot769$. Each has an example missing shifts 31, 59 and 67. The note compares [linsen69's affine classification](https://github.com/linsen69/erdos-straus-cross-shift/blob/988ce4e1df43a880c86da108c748172ec165fb52/MASTER_PROOF.md#L292-L296). The same archive's [Theorem 2](https://github.com/linsen69/erdos-straus-cross-shift/blob/988ce4e1df43a880c86da108c748172ec165fb52/MASTER_PROOF.md#L42-L54) anticipates the prime-shift case of Note II, Proposition 2.
+
+Run `python transfer.py 1350889` for a worked example from shift 3, or `python transfer_scan.py` to regenerate the exploratory tables. These finite checks are separate from the classification. The next two notes supply background.
 
 [Note II · Composite shifts and finite search barriers](sequel.pdf) · [Note I · Weighted signed factorizations](note.pdf)
 
