@@ -2,6 +2,44 @@
 
 **Research notes · Updated 17 December 2026 · The full conjecture remains open.**
 
+## Note III · Transferring a divisor between shifts
+
+[17-page proof](inheritance.pdf) · [LaTeX source](inheritance.tex) · [Independent checks](test_inheritance.py) · [Audit table](audit.csv)
+
+Fix a prime $p\equiv1\pmod{24}$. Write $x_c=(p+c)/4$ for a positive shift $c\equiv3\pmod4$ below $p$. A failure at $c$ means there is no completion of $4/p=1/x_c+1/y+1/z$ in positive integers. If $A$ divides $x_c$, then every larger shift $d<p$ sharing $A$ is of the form $d=c+4hA$, and $x_d=A(x_c/A+h)$.
+
+### An exact result for a large prime factor
+
+Suppose **shift 3 fails**, $x_3=qu$ with $q$ prime, and $1\le h<u$. Theorem 3 proves that success at $d=3+4hq$ always requires
+
+$$
+176q\le 9(u+4)^2+671.
+$$
+
+Equality occurs. In the range $q>3u^2/64+2u$, the table gives all successful possibilities. Each row is sufficient under these assumptions.
+
+| $h$ | Required equality | $u$ | $q$ | Example prime $p$ | Successful $d$ |
+| --- | --- | --- | --- | --- | --- |
+| 1 | $176q=9(u+1)^2+44$ | 1033 | 54673 | 225908833 | 218695 |
+| 4 | $176q=9(u+4)^2+671$ | 3241 | 538471 | 6980738041 | 8615539 |
+
+For example, $p=5569$ has $x_3=199\cdot7$. All six larger shifts sharing 199 fail. Shift 7 drops 199 and gives denominators $(1394,1109029,506446965082)$. This shows why a strategy that insists on keeping one specific factor can get stuck.
+
+### A threshold for growing shifts
+
+For any fixed source $c$, take its actual failures up to $X$. Fix $B>0$ and assign at most one $h=h_X(A)$ per divisor value before seeing $p$, with $4h>c$ and $d\le(\log X)^B$. Theorem 4 gives simultaneous conclusions for all assigned $A\mid x_c$ with $d<p$, outside a vanishing fraction of the source failures. For every fixed $\varepsilon>0$ the two ranges are
+
+- $d\le(\log X)^{\log 3-\varepsilon}$. A solution at $d$ uses all copies of $A$ and distinct new primes. No proper sublist can succeed under any choice of signs.
+- $d\ge(\log X)^{\log 3+\varepsilon}$. No solution exists at this prescribed $d$, even using the distinguished prime $p$.
+
+The sharper statement on page 6 compares $d$ with $3^{\Omega(x_d/A)}$ up to powers of $\log\log X$. Here $\Omega$ counts prime factors with multiplicity. Pages 15–16 give simultaneous transfers for many actual divisors. The exceptional set can depend on the assignment. The results leave open how to choose a successful shift for every individual input.
+
+### Replication and status
+
+Run `python -m unittest -v` and `python test_inheritance.py`. The tests check every admissible $h$ for the two examples above. The table compares full factor allocations with the divisor criterion for 31,872 cases over five source shifts, and checks minimality against explicit deletion and sign enumeration in 6,669 cases. Run `python transfer_scan.py` for the separate [finite transfer scan](inherit.csv) through $10^7$. Rebuild the PDF with `pdflatex -no-shell-escape inheritance.tex`.
+
+The analytic proof relies on [Fuchs et al., Theorem 1.1](https://arxiv.org/pdf/2504.20289v1) for its lower bound on genuine failures. The fixed-shift order is already [Theorem 1.1 of Hexagon 2612.00589v2](https://hexagonmath.org/pdf/2612.00589v2). See page 17 for comparisons including Dahan, Math Discoveries, linsen69 and CENTL. This is an AI-assisted draft without independent peer review. There is no claim of priority.
+
 ## Checkpoint · Transferring a failure at 67
 
 [Proof and exact scope](SHIFT_67.md) · [13-row enumeration](classification67.csv) · [Reproduce the classification](classify67.py)

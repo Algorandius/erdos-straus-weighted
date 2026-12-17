@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{20,42,62}
+\definecolor{sea}{RGB}{0,99,97}
+\definecolor{muted}{RGB}{66,87,102}
+\pdfinfo{/Title (Divisor transfer and a threshold for prescribed shifts in the Erdos-Straus equation) /Author (Research note)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}{\color{sea}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}NUMBER THEORY \quad / \quad RESEARCH NOTE III}
+\fancyhead[R]{\small\sffamily\color{muted}17 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Erd\H{o}s--Straus \quad / \quad Divisor transfer between shifts}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[2]{\par{\color{sea}\sffamily\bfseries\large #1}\par\vspace{-2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1}\par}
+\newcommand{\lb}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\proof}{\textit{Proof.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cq}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\pp}{\pmod}
+\newcommand{\smallref}[2]{\textbf{\color{sea}[#1]}\enspace #2\par}
+\linespread{1.08}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\G}{G_d}
+\newcommand{\src}{\mathcal E_c(X)}
+\newcommand{\base}{M_X}
+\newcommand{\curl}[1]{\{#1\}}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Transferring a divisor between shifts\\in the Erd\H{o}s--Straus equation\par}
+\vspace{4pt}
+{\large\color{sea}An exact classification for a large prime factor and a threshold for growing shifts\par}
+
+\lb{Question.} Fix a prime $p\equiv1\pmod{24}$. Say a shift $c\equiv3\pmod4$, $0<c<p$, succeeds when $4/p=1/x_c+1/y+1/z$ in positive integers with $x_c=(p+c)/4$. Suppose $c$ fails. Which divisors of $x_c$ can help at a different shift?
+
+Every larger shift $d<p$ sharing a divisor $A$ of $x_c$ has the form
+\[
+ d=c+4hA,\qquad x_d=A(u+h),\qquad u=x_c/A,\qquad 1\le h<u.
+\]
+We obtain two different answers according to the size of the shared divisor.
+
+\sub{A large prime divisor at shift three}
+If $c=3$, $A=q$ is prime and $q>3u^2/64+2u$, the following table is exhaustive. Each row is sufficient under the standing assumptions. Both occur.
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$h$ & Required equality & Example $q$ & Example $p$\\
+\midrule
+1 & $176q=9(u+1)^2+44$ & $54\,673$ & $225\,908\,833$\\
+4 & $176q=9(u+4)^2+671$ & $538\,471$ & $6\,980\,738\,041$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second formula gives an attained upper bound for \emph{any} successful $h$, even without the size hypothesis. The proof checks both branches of the full divisor criterion.
+
+\sub{Small divisors at any fixed failed shift}
+Write $L=\log\log X$. Before seeing $p\le X$, assign one $h$ to each $A$, with $4h>c$ and $d\le(\log X)^B$ for fixed $B$. For almost all failures at $c$, simultaneously for all eligible $A\mid x_c$, the following implications hold for every fixed margin $\eps>0$ (chosen before $X$).
+\[
+\begin{array}{ll}
+ \log d\le(\log 3-\eps)L & \text{A minimal solution selection uses every copy of }A.\\
+ \log d\ge(\log 3+\eps)L & \text{There is no solution at }d.
+\end{array}
+\]
+The more precise test on page 6 uses the prime-factor count of $u+h$ for the actual input. All logarithms are natural.
+
+\lb{Status.} AI-assisted research draft. The universal conjecture remains open. The first result concerns shifts sharing a specified prime. The second allows exceptional inputs. Neither supplies a shift for every $p$. The draft has no independent peer review and makes no claim of priority.
+
+\newpage
+\sect{01 \quad EXACT ALGEBRA}{Two branches and two constrained factors}
+
+\lb{Lemma 1 (classical criterion).} Put $N=px_d$. A shift $d$ succeeds if and only if some positive $R,S$ satisfy $RS\mid N$ and $d\mid R+S$.
+
+\proof The residual equation $d/N=1/y+1/z$ gives
+$(dy-N)(dz-N)=N^2$. Both factors are positive. Thus $D=dy-N\mid N^2$ and $D\equiv-N\bmod d$. Reduce $D/N=R/S$. For each prime its exponent in the ratio has absolute value at most its exponent in $N$, so $RS\mid N$. Since $(N,d)=1$, this gives $d\mid R+S$. Conversely, put $t=(R+S)/d$. Then $y=Nt/S$, $z=Nt/R$ are integers and their reciprocals sum to $d/N$.\done
+
+View each prime copy of $N$ as available once, with exponent $1,-1$ or $0$ in $R/S$. A selection is \emph{minimal} if it gives $-1\bmod d$ and no proper sublist gives $-1$ under any reassignment of signs. Other selections on the same input are allowed.
+
+\lb{Lemma 2 (size forced by failure).} Let $c$ fail, $x_c=Au$, $d=c+4hA<p$, $n=u+h$. Allocate the copies of the primes of $x_d$ by writing
+\[
+ A=abC,\qquad n=UVT.
+\]
+The following two congruences, taken over all allocations, exhaust success at $d$.
+\begin{align}
+ aU+bV&\equiv0\pmod d, \tag{1}\\
+ 4a^2 C U^2T+1&\equiv0\pmod d. \tag{2}
+\end{align}
+In (1), orient $aU\ge bV$. Then $d\le\max(cU,U^2V)$. In (2), put $s=U^2T$. Then $d<5c^2s^2/4$. In particular the larger of the two displayed variables from $n$ in each congruence is $\gg_c d^{1/6}$.
+
+\proof All factors are units modulo $d$. The pair in Lemma 1 is $(aU,bV)$ or, after reversal, $(paU,bV)$. Use $p\equiv4An\bmod d$ and divide the second sum by $bV$. This gives (2), even if $A$ and $n$ share primes.
+
+In (1), $2hbC<U$ since $d\le2aU$. Multiplication by $4hbC$ gives
+$d\mid 4hb^2CV-cU$, with $4hb^2CV<U^2V$. If the difference vanishes, set $j=(aU+bV)/d$. Substitution gives $bV=jc$ and $U=4hbCj$. Thus $c\mid V$ since $(b,c)=1$, and $h\mid U$. Now $h\mid u=n-h$ and $(h,c)=1$ since $(u,c)=1$. The divisor $u/h$ of $x_c$ is $-1\bmod c$, contradicting failure.
+
+In (2), let $kd=4a^2Cs+1$. Then $4aC(as-khb)=kc-1>0$, so $kc>4aC$ and $s>4hbC/c$. Multiplying (2) by $4h^2b^2C$ gives $d\mid c^2s+4h^2b^2C$. This positive multiple is less than $c^2s+c^2s^2/(4C)\le5c^2s^2/4$.\done
+
+\newpage
+\sect{02 \quad LARGE PRIME DIVISORS}{An exact classification at shift three}
+
+\lb{Theorem 3.} Suppose $3$ fails and $x_3=qu$ with $q$ prime. For $1\le h<u$ let $d=3+4hq$. Define
+\[
+ F_1(u)=\frac{9(u+1)^2+44}{176},\qquad
+ F_4(u)=\frac{9(u+4)^2+671}{176}.
+\]
+Any success at $d$ implies $q\le F_4(u)$. If $q>3u^2/64+2u$, then
+\[
+ d\text{ succeeds}\quad\Longleftrightarrow\quad
+ (h,q)=(1,F_1(u))\ \text{or}\ (h,q)=(4,F_4(u)).
+\]
+In particular the theorem tests all shifts $3<d<p$ sharing $q$, whether the successful selection uses $q$ or not.
+
+\sub{Reduction to three possible powers of the prime}
+\proof Since $p\equiv1\bmod3$, Lemma 1 gives failure at $3$ exactly when every prime factor of $x_3$ is $1\bmod3$. Indeed a factor $2\bmod3$ works alone, and products and inverses of $1$ remain $1$. Thus $q\ge7$, so $d<p$ is equivalent to $h<u$, and $u>1$ implies $u\ge7$. Put $v=u+h<2u$.
+
+In (1), if $q$ is unused, then $d\le v+1$. Otherwise write $d\mid qU+V$ with $UV\mid v$. As on page 2, $d\mid4hV-3U$ and this difference cannot vanish (the zero argument uses no size ordering). Thus $d\le4hv$. Either way $q<2u$.
+
+In (2), distribute the one designated copy of $q$ among $a,b,C$. Thus
+\[
+ d\mid 4q^i e+1,\qquad i=0,1,2,\qquad e\mid v^2,\qquad m=v^2/e.
+\]
+Conversely every $e\mid v^2$ has the form $U^2T$ for $UVT=v$. For each prime of exponent $j$ in $e$ take exponents $\lfloor j/2\rfloor$ in $U$ and $j\bmod2$ in $T$. Their sum is at most its exponent in $v$. This works even if $q\mid v$.
+
+\sub{A restriction on the complementary divisor}
+The Jacobi symbol satisfies $(q/d)=(-d/q)=(-3/q)=1$ by reciprocity, since $d\equiv3\bmod4$ and $q\equiv1\bmod3$. Thus $(e/d)=(-1/d)=-1$ and $(m/d)=-1$ because $em=v^2$. If $2\mid v$, then $h$ is odd and $d\equiv7\bmod8$, so $(2/d)=1$. If $3\mid v$, then $h\equiv2\bmod3$ and $d\equiv2\bmod3$, so $(3/d)=1$. Hence
+\[
+ \boxed{\text{$m$ has a prime divisor at least $5$.}} \tag{3}
+\]
+This applies to composite $d$ as well. We now use it to bound the size of a possible $q$.
+
+\newpage
+\sect{03 \quad PROOF OF THEOREM 3}{Eliminating the small multipliers}
+
+For each exponent $i$ define the positive integer $k$ by the appropriate row.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+ $i$ & $kd$ & Resulting bound\\
+\midrule
+ $0$ & $4e+1$ & $q\le v^2/(hkm)$\\
+ $1$ & $3e-h$ & $q\le3v^2/(4hkm)$\\
+ $2$ & $9e+4h^2$ & $q=9v^2/(4hkm)+h/k-3/(4h)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the middle row multiply by $h$ and use $4hq\equiv-3\bmod d$. A negative value has magnitude below $d$, and $3e=h$ would give $4qe+1=d/3$, impossible. For the last row multiply by $4h^2$. Substitution of $d=3+4hq$ gives the bounds.
+
+\lb{Row 0.} Here $k\equiv3\bmod4$. Thus $km\ge15$ and $hkm\ge30$ unless $h=1$. When $h=1,k=3$, $d\equiv7\bmod8$ forces $e$ odd, so $4\mid m$ and $m\ge20$ by (3). Otherwise at $h=1$ we have $k\ge7$. Hence $hkm\ge30$ throughout.
+
+\lb{Row 1.} For $h=1,2$ we have $k\equiv2\bmod3$. At $h=1$ an even $k$ forces $e$ odd and $m\ge20$, while an odd $k$ gives $k\ge5$. Thus $km\ge25$ for $h=1$ and $km\ge10$ for $h=2$. At $h=3$, $km<7$ could only mean $k=1,m=5$ by (3). Then $4\mid e$ since $v$ is even, giving $d=3e-3\equiv1\bmod4$, impossible. Hence $hkm\ge20$ in this row.
+
+\lb{Row 2.} Here $km\equiv-v^2\bmod4$, and $k\equiv h\bmod3$ if $3\nmid h$. Odd $h$ gives $4\mid km$, hence $km\ge20$. Even $h$ gives $km\equiv3\bmod4$. The first possible value $7$ forces $k=1,m=7$ and $d=63(v/7)^2+4h^2\equiv7\bmod8$, whereas $d\equiv3\bmod8$. Thus $km\ge11$. At $h=2$, $k$ is odd and $2\bmod3$, so $km\ge25$.
+
+\lb{The endpoint $h=1$ in row 2.} If $km\le44$, then $k=1,4,7$ by (3) and $k\equiv1\bmod3$. For $k=7$ one needs $4\mid m$, impossible. For $k=1$, (3) and $4\mid m$ give $m=20,28,40,44$. Here $e\equiv3\bmod8$. The first three give $(v/2)^2\equiv7,5,6\bmod8$, respectively. For $k=4$ we have $m=5,7,10,11$ and $e=4(d-1)/9\equiv24\bmod32$. For odd $m$, $me$ has odd 2-adic valuation. For $m=10$, $me\equiv48\bmod64$, impossible for a square. Only $(k,m)=(1,44)$ remains.
+
+\newpage
+\sect{04 \quad PROOF OF THEOREM 3}{The two surviving formulas}
+
+\lb{The quadratic cutoff.} In row 2, the preceding bounds give $hkm\ge48$ except at
+\[
+ (h,k,m)=(1,1,44)\quad\text{or}\quad(4,1,11).
+\]
+Indeed for $h=1$ the next multiple of four is 48, for $h=2,3$ the bounds are 50 and 60, for $h=4$ the next possible $km$ after 11 is at least 15, and larger $h$ give $hkm\ge55$. Outside these cases use $v^2=u^2+2uh+h^2\le u^2+3uh$. The three rows give, respectively,
+\[
+ q\le \frac{u^2}{30}+\frac u5,\qquad
+ q\le \frac{3u^2}{80}+\frac{9u}{20},\qquad
+ q\le \frac{3u^2}{64}+\frac{27u}{44}+u .
+\]
+Here we used $km\ge15,5,11$ respectively. Each bound is at most $3u^2/64+2u$. The two exceptions give exactly $F_1$ and $F_4$ by the last row of the table.
+
+\lb{Sufficiency.} In the two cases write $v=11jw$ with $j=2,1$ respectively. The equality defining $q$ implies $11\mid v$, and $v$ is even for $h=1$. In both cases
+\[
+ d=99w^2+4h^2,\qquad e=11w^2,\qquad
+ 4h^2(4q^2e+1)\equiv 9e+4h^2= d\pmod d .
+\]
+Since $h=1$ or $4$, $4h^2$ is invertible modulo $d$. The pair $(pqw,j)$ in Lemma 1 works by (2), with $U=w,T=11,V=j$ and $a=q$, $b=C=1$.
+
+\lb{Global upper bound.} The function $(u+h)^2/h$ decreases for $1\le h\le u$. Row 0 gives at most $(u+1)^2/30$ at $h=1$ and $(u+2)^2/30$ thereafter. Row 1 gives at most $3(u+1)^2/100$, $3(u+2)^2/80$, $(u+3)^2/20$ for $h=1,2,\ge3$. All are below $F_4$. For row 2 at $h=1,2,3$ use $km\ge44,25,20$ and $h/k\le h$ to get a bound below $F_4$ in each case. For $4\le h\le u$ the function
+\[
+ \frac{9(u+h)^2}{44h}+h-\frac3{4h}
+\]
+is convex since the coefficient of $1/h$ is positive. Its endpoint values are $F_4(u)$ and a number below $2u$. Now $F_4(u)\ge2u$ for $u\ge28$. Below 28 only $u=7,13,19$ occur for $u>1$. The primes $q\equiv1\bmod3$ in $(F_4(u),2u)$ give $p=361,985,2353,2809$, divisible by $19,5,13,53$ respectively.\done
+
+\newpage
+\sect{05 \quad GROWING SHIFTS}{A threshold using the actual factor count}
+
+Fix $c\equiv3\bmod4$, $c>0$. Let $\src$ consist of primes $c<p\le X$, $p\equiv1\bmod24$ for which $c$ fails. Write
+\[
+ M_X=\frac{X}{(\log X)^{3/2}},\quad L=\log\log X,\quad W=\exp(L^2),\quad Z=X^{1/L^2}.
+\]
+We work for sufficiently large $X$. Write $\Omega(n)$ for the number of prime factors counted with multiplicity, $\omega(n)$ for the number of distinct prime factors.
+
+\lb{Theorem 4.} Fix $B,D>0$. For each $X$ and integer $A\ge1$ one may assign at most one integer $h=h_X(A)>0$, before observing $p$, with $d=c+4hA\le(\log X)^B$. For $A>1$ require $4h>c$ on the success side only. When $A\mid x_c$ put
+\[
+ n=x_d/A=x_c/A+h,\qquad H=\Omega(n).
+\]
+There is a constant $K$ depending only on $c,B,D$ such that, outside $O_{c,B,D}(M_X L^{-D})$ inputs of $\src$, both rules hold simultaneously for every assigned $A\mid x_c$ with $d<p$.
+\begin{itemize}
+\item If $d\le 3^H/L^K$, there is a minimal selection at $d$ with every prime copy of $A$ positive, together with distinct primes of $n$ in $(W,Z]$, in either sign.
+\item If $d\ge 3^H L^K$, the shift $d$ fails even with every factor of $px_d$ available.
+\end{itemize}
+All the primes in that interval dividing $x_d$ are new since $x_d-x_c=hA<W$. For fixed $\eps>0$, the same conclusions hold under the respective bounds
+\[
+ d\le(\log X)^{\log3-\eps},\qquad d\ge(\log X)^{\log3+\eps},
+\]
+with $O_{c,B,\eps}(M_X(\log X)^{-\eta})$ exceptions for some $\eta>0$. One can omit assignments altogether for any subset of the $A$'s.
+
+\sub{Interpreting the quantifiers}
+The exceptional set can depend on the entire assignment. Taking $A=1$ tests a single prescribed shift growing with $X$. Taking $h=(c+1)/4$ tests all the shifts $c+(c+1)A$ associated to small divisors at once. One cannot choose an arbitrary $h$ after inspecting the input and use the bound for a single assignment. On pages 15--16 we show that many $A$ occur and quantify the undecided interval for a fixed $A$.
+
+The proof uses an upper sieve twice. For success we count exact sets of primes in an interval and use a second moment for signed products. For failure we count all allocations in (1) and (2) with the multiplicative weight $3^{-\Omega(n)}$.
+
+\newpage
+\sect{06 \quad COUNTING INPUTS}{An upper sieve with a uniform remainder}
+
+\lb{Lemma 5.} In an interval of at most $Y$ consecutive integers forbid $\nu_r\in\{0,1,2,3\}$ residue classes at each prime $5\le r\le Y^\beta$, with $\beta>0$ a sufficiently small absolute constant. The surviving count is
+\[
+ \ll Y\prod_r(1-\nu_r/r).
+\]
+An affine substitution with invertible slope preserves the number of excluded residues.
+
+\proof Ignore primes with $\nu_r=0$. On squarefree products of the others define multiplicative $g(r)=\nu_r/r$, $f(r)=g(r)/(1-g(r))$. Write $R=Y^{1/12}$ and $G=\sum_{m\le R}f(m)$ on this support, including 1. Choose weights by the triangular system
+\[
+ \sum_{j\le R,\ m\mid j}g(j)\lambda_j=\mu_{\rm M}(m) f(m)/G,
+\]
+where $\mu_{\rm M}$ is the M\"obius function. Inversion gives $\lambda_1=1$ and $|\lambda_j|\le 1/g(j)\le j$. For each integer square the sum of $\lambda_j$ over $j$ all of whose primes exclude it. This nonnegative weight equals one on survivors. By the Chinese remainder theorem its sum is at most
+\[
+ Y\sum_{i,j}\lambda_i\lambda_jg([i,j])+O\left(\sum_{i,j\le R}i^2j^2\right)
+ =Y/G+O(Y^{1/2}).
+\]
+Indeed the count for $[i,j]$ has error at most $\prod_{r\mid[i,j]}\nu_r\le ij$, and $1/g((i,j))=\sum_{m\mid(i,j)}1/f(m)$ diagonalizes the quadratic form into the squares of the displayed triangular sums divided by $f(m)$.
+
+Include each prime independently with probability $g(r)$. Its random product has expected logarithm at most $3\sum_{r\le Y^\beta}\log r/r\ll\beta\log Y$ by Chebyshev's bound and partial summation. Choose $\beta$ small enough for Markov's inequality to put at least half the mass at products $\le R$. Thus $G\ge\frac12\prod(1-g(r))^{-1}$. By Mertens' theorem the product of the survival factors is $\gg(\log(2Y))^{-3}$, absorbing the error. Bounded $Y$ can be covered by the constant.\done
+
+\sub{Two conventions for applying the lemma}
+For one progression modulo $M\le X^{1/3}$ on $[1,X]$, use its index as variable and $Y=\lceil 2X/M\rceil$. We may restrict the sieve to $r\le X^{\beta/2}$. Skipping primes dividing a positive integer $P\le X^{O(1)}$ costs at most
+\[
+ \prod_{r\mid P,\ r\ge5}(1-3/r)^{-1}\ll (1+L)^3 .
+\]
+For $r\le\log X$ this follows by Mertens. Larger prime divisors have bounded sum of reciprocals since there are $O(\log X)$ of them. For fixed $P$ this cost is bounded independently of $X$.
+
+\newpage
+\sect{07 \quad THE SOURCE SET}{How many genuine failures are there?}
+
+\lb{Lemma 6 (known order of magnitude).} $|\src|\asymp_c M_X$. Moreover, for each fixed $A_0$ all of whose prime divisors $r$ have Jacobi symbol $(r/c)=1$, there are $\gg_{c,A_0}M_X$ such primes with $A_0\mid x_c$.
+
+\proof Discard $p\le X^{0.95}$ at negligible cost. A failure has no pair of prime divisors of $x_c$ in opposite unit classes $t,-t\bmod c$, because their ratio would be $-1$. Also $(x_c,c)=1$. Cover the failures by finitely many choices of a set $J$ containing one class in each opposite pair and containing all prime factors of $x_c$ modulo $c$. For each $J$, sieve out $p\equiv0\bmod r$, and also $p\equiv-c\bmod r$ when $r\bmod c\notin J$, using primes $r\ge5$ coprime to $c$. The baseline product through $X^\gamma$ for fixed small $\gamma>0$ is
+\[
+ \asymp_{c,\gamma} (\log X)^{-1-1/2}.
+\]
+Here and below we use Mertens' theorem in fixed reduced progressions, obtained by partial summation from the fixed-modulus prime number theorem with classical error term. The two excluded classes are distinct, half the unit classes incur the second exclusion, and $\sum_r r^{-2}<\infty$. Lemma 5 gives the upper bound. In one progression modulo $M\le X^{1/3}$ the bound is $O_c(M_X(1+L)^3/M)$, with the more precise loss $\prod_{r\mid M,r\ge5}(1-2/r)^{-1}$ available.
+
+\lb{Lower bound.} Use the primitive shifted-form argument of [3,4]. Put
+\[
+ f(s,t)=s^2+st+\tfrac{c+1}{4}t^2,\quad
+ b=A_0^2\,4^{\ind_{c\equiv7\ (8)}}\,3^{\ind_{c\equiv2\ (3)}},\qquad p=4bf(s,t)-c.
+\]
+The form is primitive positive definite, with discriminant $-c$ and leading coefficient 1. We have $(4b,c)=1$ and $4bc$ even. The square multiplier $4$ for $c\equiv7\bmod8$ preserves the class $1\bmod3$ when $3\mid c$. Apply [1, Theorem 1.1] with coprime $s,t$, multiplier $4b$ and translation $-c$. Only for $c\equiv1\bmod3$ impose $p\equiv1\bmod3$ there. In this case $(3/c)=-1$, so $3\nmid b$ and $(3,2(-c)4b)=(3,1+c)=1$, as required. The theorem gives $\gg M_X$ primes.
+
+For $3\mid c$, $f$ is a square modulo 3 and $b\equiv1\bmod3$, so $p>3$ forces $p\equiv1\bmod3$. For $c\equiv2\bmod3$ this is automatic. For $c\equiv3\bmod8$ both $f$ and $b$ are odd by primitivity and $(2/c)=-1$. Otherwise $4\mid b$. Thus $p\equiv1\bmod8$ in both cases.
+
+For odd $r\mid f$, $4f=(2s+t)^2+ct^2$ and primitivity give $(r/c)=(-c/r)=1$ since $r\nmid c$ and $r\nmid t$. Any factor 2 that occurs has symbol $+1$, as do all factors of $b$ by reciprocity. Also $p\equiv4bf\bmod c$ has symbol $+1$. Since $(-1/c)=-1$, Lemma 1 forbids success.\done
+
+\newpage
+\sect{08 \quad THE NEW PRIME FACTORS}{Counting exact sets before using probability}
+
+Fix $A,h,d$ as on page 6, and a half of the unit classes $J$ as on page 8. Take $p>X^{0.95}$. Let $\mathcal P$ be the primes in $(W,Z]$, $S=\{r\in\mathcal P:r\mid n\}$, $k=|S|$. Write
+\[
+ \mu=\sum_{r\in\mathcal P}1/r=L-4\log L+O(1),\qquad
+ b_A=\prod_{r\mid A,\ r\ge5}(1-2/r)^{-1}.
+\]
+\lb{Lemma 7.} For $k\le 10L$ and any permutation-invariant condition $\mathcal B$ on the $k$ residues modulo $d$, the count with $A\mid x_c$ and this condition is
+\[
+ \ll_c \frac{M_X b_A}{A}\ e^{-\mu}\frac{\mu^k}{k!}
+ \Prb\{(Y_1,\ldots,Y_k)\in\mathcal B\}. \tag{4}
+\]
+The $Y_i$ are independent draws from the distribution $\nu$ putting mass $1/(\mu r)$ at $r\bmod d$ for each $r\in\mathcal P$, with masses added at equal residues. The count for $k>10L$ is $\ll_c (M_X b_A/A)e^{-\eta L}$ for some $\eta>0$.
+
+\proof A specified set imposes $p\equiv-c\bmod A$ and $p\equiv-d\bmod r$ for $r\in S$, a single progression of modulus $A\prod_{r\in S}r=X^{o(1)}$. These necessary conditions suffice for an upper bound. Sieve as on page 8. For each $r\in\mathcal P\setminus S$ additionally forbid $-d$. This is a new class because $r>d>c$ and $r$ is odd. These primes lie within the sieve range for large $X$. Each extra exclusion multiplies the upper product by at most $1-1/r$. Omitting $S$ from the sieve and the extra product costs $\exp(O(k/W))$. The resulting bound is
+\[
+ \ll_c \frac{M_X b_A}{A}\ e^{-\mu}\prod_{r\in S}1/r.
+\]
+Sum over the $k!$ orders of each set, divide by $k!$, then drop distinctness in this nonnegative sum. This proves (4). For $k>10L$ select just $\lceil10L\rceil$ divisors and impose no extra exclusions. The resulting factor $\mu^j/j!\le(e\mu/j)^j$ with $j=\lceil10L\rceil$ is exponentially small.\done
+
+\sub{What the comparison permits}
+Formula (4) is one-sided. No independence of actual factors is assumed. The Poisson weights sum to one. For any fixed $0<\rho<1$, the total weight of $|k-L|>\rho L$ is $O_\rho(e^{-\eta_\rho L})$. Indeed apply Markov to $e^{tk}$ with generating function $\exp(\mu(e^t-1))$, choosing a sufficiently small fixed $t$ of the appropriate sign. Finally $\sum_{A\le(\log X)^B}b_A/A\ll_B L^3$ by the product bound on page 7 with exponent two and the harmonic sum. All savings below allow this factor.
+
+\newpage
+\sect{09 \quad SIGNED PRODUCTS}{Residue estimates for growing moduli}
+
+On $G=(\Z/d\Z)^\times$ put $g=|G|$. For a character $\chi$ write $b_\chi=\E_\nu\chi(Y)$. Uniformly for $d\le(\log X)^B$ we have
+\[
+ \max_y\nu(y)\ll 1/g,\qquad
+ \Re b_\chi\ll_B(\log L)/L\quad(\chi\ne1),\qquad
+ \sum_\chi |b_\chi|^2\ll1. \tag{5}
+\]
+The second bound is one-sided. We do not need a lower bound for a Dirichlet $L$-value.
+
+\proof For $t\ge W$ and one reduced class modulo $d$, Lemma 5 on its indices up to $t$ excludes multiples of primes not dividing $d$. Since $d\le\sqrt t$ for large $X$, the result is $O(t/(g\log t))$, including the $O(t^\beta)$ small primes, by Mertens and $\prod_{r\mid d}(1-1/r)^{-1}=d/g$. Partial summation on $(W,Z]$ gives the first bound. Orthogonality then gives the third, since $\sum_\chi|b_\chi|^2=g\sum_y\nu(y)^2$.
+
+For a nonprincipal character extended by zero on nonunits, take $\sigma=1+1/\log Z$. Its sum on a period vanishes, so summing up to $d$ trivially and the tail by partial summation gives $|L(\sigma,\chi)|\ll1+\log d$. The absolutely convergent Euler product gives
+\[
+ \sum_{r\le Z,\ r\ {\rm prime}}\frac{\Re\chi(r)}r
+   =\log|L(\sigma,\chi)|+O(1).
+\]
+Indeed powers of order at least two cost $O(1)$. Up to $Z$ the change of weights costs $\ll\sum_{r\le Z}(\log r)/(r\log Z)\ll1$, and beyond $Z$ the tail costs $\ll1+\int_Z^\infty t^{-\sigma}/\log t\,dt\ll1$ by Chebyshev's bound. Deleting $r\le W$ costs $O(\log L)$ by Mertens. Divide by $\mu\sim L$ to get (5).\done
+
+\sub{A second moment for a single target}
+For $m\le10L$ independent labels let $P$ denote the fraction of the $3^m$ vectors in $\{-1,0,1\}^m$ for which $\prod_iY_i^{v_i}=-A^{-1}$ in $G$. For any character put $f_\chi(y)=(1+2\Re\chi(y))/3$. Averaging first over the signs, character orthogonality expands $g\E P$ and $g^2\E P^2$ as sums with coefficients of modulus one and terms
+\[
+ (\E f_\chi)^m,\qquad
+ (\E f_\chi f_\psi)^m
+  =\left(\frac{1+2\Re(b_\chi+b_\psi+b_{\chi\psi}+b_{\chi/\psi})}{9}\right)^m .
+\]
+The all-principal term is 1 in each expansion. Orthogonality here follows by summing each geometric series in a cyclic decomposition of $G$.
+
+\newpage
+\sect{10 \quad MINIMALITY}{Deleting a factor and reversing signs}
+
+Write $\Delta=C_B\log L/L$ with a sufficiently large constant. The expansions give
+\begin{align*}
+ \E (gP-1)^2\ll{}&
+ g^2(1/9+\Delta)^m+g(1/3+\Delta)^m
+     +2^{\omega(d)}(5/9+\Delta)^m . \tag{6}
+\end{align*}
+Indeed a nonprincipal single factor has absolute value at most $1/3+\Delta$. A pair factor is at least $-1/3$ since each $f_\chi\in[-1/3,1]$. If none of the four characters in the pair formula is principal, the upper bound is $1/9+\Delta$. A value below $-1/9$ requires one $|b|>1/4$, giving $O(g)$ pairs by (5). Exactly one principal character occurs for at most $4g$ pairs with upper bound $1/3+\Delta$. Two occur only when $\chi=\psi$ has order two, with upper bound $5/9+\Delta$. For odd $d$ the number of square roots of 1 is $2^{\omega(d)}$, since each odd prime power allows just $\pm1$. The dual has the same count by cyclic decomposition.
+
+\lb{Lemma 8.} If $m\le\lambda\log d$ with $1/\log3<\lambda<5/(4\log3)$ fixed, the probability that no minimal selection as in Theorem 4 exists among the $m$ labels is bounded by a constant times the sum of the right side of (6) and
+\[
+ \exp(-\gamma m)+\tau(A^2)\,2^{\omega(d)}3^{4m/5}/g \tag{7}
+\]
+for some absolute $\gamma>0$. Here $\tau$ counts divisors.
+
+\proof By (6) and Markov, outside the stated error $P\ge1/(2g)$. The fraction of all vectors with more than $4m/5$ nonzero coordinates is $\ll e^{-\gamma m}$ by applying Markov to $(1/3+2e^t/3)^m$ for small $t>0$ with threshold $e^{4mt/5}$. Each nonzero vector hits with probability $\ll1/g$ by fixing all but one active label. The zero vector cannot hit since $A+1<d$.
+
+A successful vector $v$ of smaller weight can be spoiled by a proper selection with inherited ratio $a/b$, $ab\mid A$, and signs $w$ on the support of $v$. There are at most $\tau(A^2)$ reduced ratios, by the exponent ranges. For $w=0$ we have $a+b\le A+1<d$. For $w=\pm v$ reverse the whole selection if needed, giving $a\equiv Ab\bmod d$. Thus $d\mid4ha+cb$, whereas
+\[
+ 4ha+cb\le4hab+c\le d.
+\]
+The first difference is $(b-1)(4ha-c)$, so equality forces $b=1,a=A$ and no deletion. For $A=1$ this conclusion is automatic.
+
+Otherwise two columns of the sign vectors have determinant $\pm1$ or $\pm2$. Fix all other labels. Eliminating one of the two unknown units leaves a first or second power equation, with at most $2^{\omega(d)}$ pairs. By (5) the joint probability is $\ll2^{\omega(d)}/g^2$. Sum over at most $3^{4m/5}$ subwords per ratio. Markov on the discarded fraction at threshold $1/(2g)$ gives (7).\done
+
+\newpage
+\sect{11 \quad TRANSFERRING ALL COPIES}{From prime counts to actual inputs}
+
+\lb{Using blocks.} We may assume $L/2\le k\le10L$ by (4). For any desired $J>0$, if $3^k\ge d L^{K_0}$ with $K_0$ sufficiently large in terms of $B,J$, the probability of missing a minimal selection in (4) is $O(L^{-J})$. If $3^k/d\ge e^{\rho L}$ for fixed $\rho>0$, it is $O(e^{-\eta L})$ for some $\eta>0$.
+
+\proof Use $m_0=\lfloor\lambda\log d\rfloor$ as in Lemma 8. The elementary estimates $2^{\omega(d)},\tau(A^2)=d^{o(1)}$ (as upper bounds) and $g=d^{1-o(1)}$ follow from $\tau(t)\ll_\xi t^\xi$ for every $\xi>0$ and $d/g\le2^{\omega(d)}$. To see the divisor bound, use $j+1\le2^j\le r^{\xi j}$ at large primes and absorb the bounded ratios for each of the finitely many small primes.
+
+For sufficiently large $d$ and $k\ge m_0$, (6) and (7) give $O(d^{-\zeta})$ for some fixed $\zeta>0$ on one block of $m_0$ labels. Indeed $\lambda\log3>1$, $(4/5)\lambda\log3<1$ and $\Delta=o(1)$. Enlarge the lower cutoff on $d$ to absorb constants. Independent disjoint blocks give an exponential saving in $k$ since $\lfloor k/m_0\rfloor\ge k/(2m_0)$. For bounded $d$, one label at $-A^{-1}$ suffices by the parallel argument. Its probability stays positive by Mertens in fixed progressions.
+
+For $k<m_0$, use $m=k$. Now $\log d\gg L$, so (7) and the last term of (6) are exponentially small. The other two terms are bounded by $L^{O_B(1)}((d/3^k)^2+d/3^k)$ since $k\le10L$. This proves both assertions.\done
+
+\sub{Factors outside the window}
+For any $J>0$ we have $0\le H-k\le C_J\log L$ except on $O(M_X L^{-J})$ inputs, simultaneously in $A$. Replacing $C_J\log L$ by $\rho L$ for fixed $\rho>0$ gives $O(M_Xe^{-\eta L})$ exceptions. We prove both estimates together.
+
+Take $s=C\log L$ with $C$ sufficiently large, or $s=\rho L/4$. If $\Omega(n)-\omega(n)>s$, then $\ell^2\mid n$ for some $\ell\ge 2^{s/2}$ by taking the floor of half of every prime exponent. For $\ell\le X^{1/20}$ impose $p\equiv-d\bmod A\ell^2$ and use page 8. Summing gives $\ll(M_X/A)(1+L)^3 2^{-s/2}$. For larger $\ell\le\sqrt X$ even the trivial sum of $X/(A\ell^2)+1$ is $O(X^{0.95})$ per $A$.
+
+\newpage
+\sect{12 \quad THE UPPER BOUND}{Why three choices produce the exponent}
+
+At most $s$ distinct prime divisors exceed $Y=X^{1/s}$ since $n<X$. For primes $\le Y$ outside $(W,Z]$ the sum of reciprocals is $O(\log L)$ by Mertens. If at least $s$ of these divide $n$, choose $j=\lfloor s/5\rfloor$ of them. Each product $P$ of $j$ distinct such primes is $\le X^{1/5}$, and $p\equiv-d\bmod AP$. Apply page 8 and sum over products. The count is
+\[
+ \ll\frac{M_X(1+L)^3}{A}
+ \frac{(C_1\log L)^j}{j!}
+ \le \frac{O(M_X(1+L)^3)}A\left(\frac{eC_1\log L}{j}\right)^j .
+\]
+Taking $C$ large enough or $s=\rho L/4$ gives the required savings even after summation over $A$. Outside these errors $H-k\le3s$, proving the claims on page 12.
+
+Combining with (4) and the block argument proves the success assertions. Explicitly, $3^H\le3^kL^{C_J\log3}$ off the first exceptional set, so increase $K$ by $C_J\log3$ and choose $J>D+5$. For the fixed margin use $|k-L|\le\rho L$ with $\rho\log3<\eps/2$. We also have $|H-L|\le2\rho L$ outside $O(M_Xe^{-\eta L})$ inputs.
+
+\sub{Counting every possible solution}
+Put $w(t)=3^{-\Omega(t)}$, a completely multiplicative function. For a fixed assignment $A,h$ we claim
+\[
+ \sum_{\substack{p\in\src,\ p>X^{0.95},\ A\mid x_c\\
+                  \text{large solution at }d}} w(n)
+ \ll_{c,B} \frac{M_X}{A}\,\tau_3(A)\,\frac{L^{C_2}}d . \tag{8}
+\]
+Here $\tau_3(A)$ counts ordered factorizations $A=abC$. In (8) a large solution means an allocation in (1) with $\max(U,V)\ge d^2$ or in (2) with $\max(U,T)\ge d^2$. We bound the omitted inputs separately on page 15.
+
+For $t\le X$ we have
+\[
+ \sum_{j\le t}\frac{w(j)}j\le\prod_{r\le t,\ r\ {\rm prime}}(1-1/(3r))^{-1}\ll(\log(2t))^{1/3}.
+\]
+To obtain a complementary saving over an interval, independently forbid $0\bmod r$ with probability $2/3$ at each sieved prime. The expected indicator of survival is at least $w(j)$ since prime powers and unsieved primes can only decrease that weight. Averaging the sieve product in Lemma 5 thus gives a factor $\prod(1-2/(3r))\ll(\log(2Y))^{-2/3}$ on intervals of length $Y$, up to the cost of skipped primes. The same argument works with permanent exclusions at other residues.
+
+\newpage
+\sect{13 \quad WEIGHTED COUNT}{Using both congruences without a root loss}
+
+Fix $A=abC$ and a choice of $J$ from page 8. We record two interval estimates. In a unit class $z\bmod d$,
+\[
+ \sum_{\substack{d^2\le t\le X\\t\equiv z\ (d)}} w(t)/t
+ \ll L^{O(1)}(\log X)^{1/3}/d. \tag{9}
+\]
+Indeed on $[R,2R)$ starting at $R\ge d^2$ the progression has length $O(R/d)$ and $R/d\ge\sqrt R$. Apply the random exclusions on page 13 to its indices, skipping primes dividing $d$. Divide by $R$ and sum over doublings, using $\sum_{j\le O(\log X)} j^{-2/3}\ll(\log X)^{1/3}$.
+
+Let $t$ be largest among $U,V,T$, with other variables $i,j$. Then $t>X^{0.3}$ for large $X$ since $p>X^{0.95}$. For fixed $i,j$ bound $t$ up to $Y=X/(Aij)\ge X^{0.3}$, in a progression of modulus $M=1$ or $d$. For $p=4Aijt-d$ impose the two baseline sieve conditions of page 8 and independently thin $t$ as on page 13. Skip primes dividing $6cd(d-c)AijM$. The potential forbidden residues arise from $p=0$, $p=-c$, $t=0$ and are distinct there. The index interval has length $\asymp Y/M$ with logarithm $\asymp\log X$. Lemma 5 gives
+\[
+ \sum_{t\ {\rm eligible}} w(t)\ll
+ \frac{X L^{O(1)}}{AijM(\log X)^{3/2+2/3}}. \tag{10}
+\]
+
+\lb{Proof of (8).} If $t$ is constrained, use $M=d$ in (10) for each possible root. Sum the other two weighted harmonic sums by page 13. If $t$ is free, use $M=1$, then (9) on the larger constrained variable and page 13 on the other. Each approach saves $1/d$ per root and costs at most $(\log X)^{2/3}L^{O(1)}$ in the two remaining sums. All the variables are units. A linear congruence gives just one root.
+
+When solving (2) for $U$, the number of roots is at most $r_0=2^{\omega(d)}$. But $T$ must then lie in one coset of the squares, with $g/r_0$ classes by the kernel size of squaring. Its weighted harmonic sum for $T\ge d^2$ is $\ll L^{O(1)}(\log X)^{1/3}/r_0$ by (9). Below $d^2$ it is $O(\log(2d))$, also absorbed since $r_0=e^{o(L)}$ uniformly. This cancels the root count. Summing the $\tau_3(A)$ allocations of $A$ proves (8).\done
+
+\newpage
+\sect{14 \quad CONCLUSIONS}{Completing the threshold proof}
+
+\lb{The two small factors.} Suppose both constrained variables are below $d^2$. Call the larger one $i$ and the other $j$. By Lemma 2, $i\gg_c d^{1/6}$. For each fixed $j$, at most $2^{\omega(d)}$ classes are possible for $i$. On each doubling interval $[R,2R)$ for $i$, the harmonic sum in each class is $O(1/d+1/R)$ by counting terms. Summing over $i,j$ thus costs $\ll_c 2^{\omega(d)}(\log(2d))^2d^{-1/6}$. Apply (10) to the free factor with $M=1$ and no random exclusions, removing $w(t)$ and $2/3$ there. The total unweighted count is
+\[
+ \ll (M_X/A)\tau_3(A)L^{O(1)}d^{-1/6+o(1)} .
+\]
+For either failure assertion we can assume $\log d\gg L$ since $H\ge k\ge L/2$ off exponentially few inputs. Thus the preceding estimate saves an exponential in $L$.
+
+\lb{End of Theorem 4.} If $d\ge3^H L^K$, then $w(n)\ge L^K/d$. Apply (8), and sum using
+$\sum_{A\le(\log X)^B}\tau_3(A)/A\le(1+BL)^3$
+by the three harmonic sums. Choose $K$ sufficiently large. For $\log d\ge(\log3+\eps)L$ use $H\le(1+2\rho)L$ from page 13 with $2\rho\log3<\eps/2$. This replaces $L^K$ by $e^{\eps L/2}$. Both estimates include all choices of $J$ and the discarded small inputs.\done
+
+\sub{Two consequences}
+\lb{An almost complete test for fixed $A$.} Assume $A$ satisfies Lemma 6 and $4h>c$. For any one assigned $d$ the undecided band $|\log d-H\log3|\le K\log L$ has relative size $O_{c,A,B}(\log L/\sqrt L)$ among the failures with $A\mid x_c$ (take $D=2$). Indeed $H-k=O(\log L)$ off the stated exceptions. There are only $O(\log L)$ possible $k$ in the enlarged band, each with weight $O(1/\sqrt L)$ by (4) and Stirling's formula at the Poisson mode $\lfloor\mu\rfloor$. Lemma 6 supplies the denominator. In particular both sides of the threshold occur on abundant inputs by taking $c=3,A=7$ and $h=\lceil(\log X)^\alpha\rceil$ for fixed positive $\alpha$ on either side of $\log3$, with $B>\alpha$.
+
+\lb{Many simultaneous transfers.} Fix $0<\alpha<\log3$, $R=(\log X)^\alpha$ and $0<\xi<1/2$. Put $m=\lfloor(1/2-\xi)\log\log R\rfloor$. For almost all of $\src$ at least $2^m-1$ distinct divisors $1<A\le R$ transfer with $h=(c+1)/4$. We give the count on the next page.
+
+\newpage
+\sect{15 \quad CHECKS}{How many divisors actually occur?}
+
+\proof Fix $J$ as on page 8. Take primes $5\le r\le R^{1/m}$ coprime to $c$ with residues in $J$. Their reciprocal sum is
+$V=(\log\log R-\log m)/2+O_c(1)$ by Mertens in fixed progressions. If $j$ of them divide $x_c$, weight the input by $s^j$ for fixed $0<s<1$. Independently forbid $p\equiv-c\bmod r$ at these primes with probability $1-s$. The averaged upper bound from Lemma 5 is
+\[
+ \ll_c M_X\prod_r\left(1-\frac{1-s}{r-1}\right)
+ \le O_c(M_X)e^{-(1-s)V}.
+\]
+Only $p=0\bmod r$ was previously excluded there. For $j\le m$ multiply this bound by $s^{-m}$. Choose $s$ close enough to 1 that
+$(1-s)/2>(1/2-\xi)\log(1/s)$, possible by the derivative at 1. This gives $o(M_X)$ exceptions. Each nonempty subproduct of $m$ such primes divides $x_c$ and is at most $R$. Theorem 4 applies to all simultaneously since $c+(c+1)R\le(\log X)^{\log3-\eps}$ for some $\eps>0$. Their shifts are distinct. Their new primes are disjoint since a common one would divide a nonzero difference smaller than $W$.\done
+
+\sub{Reproducible computations}
+\lb{Exact examples.} At $p=341233$, $x_3=7^2\cdot1741$. Both prime factors are $1\bmod3$. With $A=49,h=1$ use $d=199$ and $R/S=6566/1=7^2\cdot2\cdot67$. We have $6567=33\cdot199$. The resulting denominators are
+\[
+ (85\,358,\ 961\,189\,891\,662,\ 146\,388\,957).
+\]
+Exhaustive sign and deletion checks confirm minimality. At $p=5569$, $x_3=199\cdot7$. Theorem 3 excludes all six larger shifts sharing 199. Dropping 199 allows shift 7, with denominators $(1394,1109029,506446965082)$.
+
+\lb{Checking both rows.} For the two examples on page 1, the pairs $(u,w)$ on page 5 are $(1033,47)$ and $(3241,295)$. The tests verify the primes by trial division and exhaust the $1032$ and $3240$ shifts in the two respective ranges. Exactly $h=1$ and $h=4$ succeed, respectively.
+
+\lb{Finite checks.} Run \texttt{python -m unittest} and \texttt{python test\_inheritance.py}. For $p\le10^5$ in the target class, \texttt{audit.csv} checks $c=3,7,15,27,67$, $1\le A\le100$ dividing $x_c$, $h\in\{1,2,3,4,(c+1)/4\}$, $d<p$, after failure at $c$. All 31\,872 cases agree between direct allocations and the $N^2$ divisor test. For the 6\,669 with $A>1,4h>c$, unrestricted fresh subsets and deletions agree with \texttt{inherit}.
+
+Run \texttt{python transfer\_scan.py} to reproduce \texttt{inherit.csv}. Of 82\,887 target primes through $10^7$, 35\,750 miss shift 3. At least one $1<A\le100$ with $h=1$ gave a minimal transfer on 5\,328 of these. For $A=49$, 86 of 955 eligible inputs transferred. These use all distinct fresh primes as a pool. These finite samples do not test the asymptotic transition.
+
+\newpage
+\sect{16 \quad ATTRIBUTION}{Related work and unresolved questions}
+
+\lb{Established ingredients.} The two-unit-fraction divisor test, Jacobi obstructions and signed divisor quotients are standard here. The baseline sieve and the primitive-form count are included to expose their hypotheses. We rely on [1] for the deep lower bound, and on classical quadratic reciprocity, finite abelian group structure, Chebyshev's bound, Stirling's formula and Mertens' theorem in fixed progressions. No assumption about independent prime factors or about zeros of $L$-functions is made.
+
+\lb{Scope of the proposed results.} Theorem 3 classifies success at every shift sharing a particular large prime under an explicit inequality. It gives no infinitude statement for either quadratic family. Theorem 4 compares a \emph{growing} prescribed shift with the actual number of prime copies left after a prescribed divisor is removed. It requires that divisor in a minimal selection on the success side. The failure bound permits the distinguished prime and every remaining factor. We found no matching statements in the sources checked. This is a limited comparison and makes no claim of priority.
+
+\lb{Remaining gap.} A prime for which every small shift fails could lie in each exceptional set. A large prime divisor can exclude the entire collection of shifts retaining it. A proof for every input would need to control exceptional inputs across different choices of divisor or use shifts that discard them. Summing one-sided bounds here cannot force that choice.
+
+\sub{Sources and comparisons}
+\smallref{1}{E. Fuchs, C. Hsu, J. Rickards, D. Schindler and K. E. Stange,
+\href{https://arxiv.org/pdf/2504.20289v1}{Primes represented by shifted quadratic forms}, Theorem 1.1. Primitive representations with a progression restriction.}
+\smallref{2}{Math Discoveries, \href{https://github.com/mathdiscoveries/erdos-straus-type-ii/blob/1696f8277cde3ab04e413e061ccad378e2d65984/ErdosStrausTypeII/PaperDraft2.lean}{fixed-shift Type II upper bound}, Draft 2, Theorem 2. For a fixed collection of shifts their simultaneous failure bound saves a half power of the logarithm per shift.}
+\smallref{3}{B. Dahan, \href{https://arxiv.org/abs/2608.24035}{Sieve dimension and search depth}, especially the shift-seven result, and \href{https://arxiv.org/pdf/2611.08717}{Composite witness sieves}, in particular the divisor-quotient counts around (158). Counting $3^m$ signed choices already appears there.}
+\smallref{4}{\href{https://hexagonmath.org/pdf/2612.00589v2}{Odd quadratic characters explain almost all failures of a prescribed denominator}, Hexagon 2612.00589v2, Theorem 1.1. AI research report. The fixed-shift order in Lemma 6 is prior work.}
+\smallref{5}{\href{https://github.com/linsen69/erdos-straus-cross-shift/blob/988ce4e1df43a880c86da108c748172ec165fb52/MASTER_PROOF.md}{linsen69, cross-shift archive}, Theorem 17 on uniform affine exits from shift 67. \href{https://github.com/nightwarelabz/centl/blob/6cb70242a392e8589779323e6df76f9f0e3c06a0/research/erdos-straus/CHARACTER-ROUTING-RECIPROCITY-BARRIER.md}{CENTL, reciprocity barrier} records the restriction on shared prime symbols. Theorem 4 introduces new primes into the same selection.}
+\smallref{6}{J. Ma and Q. Tang, \href{https://arxiv.org/abs/2602.05768}{An Erd\H{o}s problem on random subset sums in finite abelian groups}. Related probability setting. Pages 10--12 derive the needed nonuniform signed estimates directly.}
+\smallref{7}{\href{https://github.com/Algorandius/erdos-straus-weighted}{Project repository}. Notes I and II, the fixed-67 classification, the present source, the test programs and the data.}
+
+\end{document}
