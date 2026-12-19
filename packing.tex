@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{ink}{RGB}{20,42,62}
+\definecolor{sea}{RGB}{0,99,97}
+\definecolor{muted}{RGB}{66,87,102}
+\pdfinfo{/Title (Pairwise coprime first denominators in the Erdos-Straus equation) /Author (Research note)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (\pdfescapestring{#1}) >>}{\color{sea}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}NUMBER THEORY \quad / \quad RESEARCH NOTE IV}
+\fancyhead[R]{\small\sffamily\color{muted}19 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Erd\H{o}s--Straus \quad / \quad Pairwise coprime first denominators}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[2]{\par{\color{sea}\sffamily\bfseries\large #1}\par\vspace{-2pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1}\par}
+\newcommand{\lb}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\proof}{\textit{Proof.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cq}[1]{\mathbb Z/#1\mathbb Z}
+\newcommand{\pp}{\pmod}
+\newcommand{\smallref}[2]{\textbf{\color{sea}[#1]}\enspace #2\par}
+\linespread{1.08}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\ph}{\varphi}
+\newcommand{\lgp}{\log\log X}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Pairwise coprime first denominators\\in the Erd\H{o}s--Straus equation\par}
+\vspace{4pt}
+{\large\color{sea}Avoiding all the prime factors of earlier candidates\par}
+
+Fix a prime $p\equiv1\bmod24$. A shift is a positive $c\equiv3\bmod4$ with $c<p$. Put $x_c=(p+c)/4$. The shift succeeds if positive integers $y,z$ complete
+\[
+ \frac4p=\frac1{x_c}+\frac1y+\frac1z.
+\]
+If a shift fails, can one discard \emph{every} factor of its first denominator? We prove that this is possible many times on almost every input. The first denominators of the resulting solutions also avoid each other's prime factors.
+
+\sub{Theorem 1 \quad Many disjoint choices}
+Let $X$ be sufficiently large. All logarithms are natural. Put
+\[
+ L=\log\log X,\quad T=(\log X)^{1/3}L,\quad S=e^T,\quad
+ F=\frac{\log X}{T}=\frac{(\log X)^{2/3}}{L}.
+\]
+There are absolute constants $\eta,\gamma>0$ with the following property. Set $H=\lfloor\eta F\rfloor$. Before seeing $p$, prescribe any set $\calC$ of at most $H$ positive integers $c\equiv3\bmod4$ with $c\le S^{1/4}$. Apart from at most
+\[
+ O\big(X\exp(-\gamma F)\big)
+\]
+target primes $p\le X$, there are $H$ distinct successful shifts $d_i$, all larger than $S^{1/4}$ and smaller than $p$, satisfying
+\[
+ \boxed{\ (x_{d_i},x_{d_j})=1\quad(i\ne j),\qquad
+ (x_{d_i},x_c)=1\quad(c\in\calC).\ }
+\]
+Here $(a,b)$ denotes the greatest common divisor. Every prime divisor of any $x_{d_i}$ exceeds $(\log X)/1000$. The other two denominators are multiples of $p$. The exceptional set may depend on $\calC$.
+
+\lb{Consequence.} One may prescribe the first $H$ shifts. After the solutions have been found, any further $H-1$ primes can spoil at most $H-1$ of these choices. This follows directly from pairwise coprimality.
+
+\lb{Status.} AI-assisted draft without independent peer review. The universal conjecture remains open. Pages 2--4 give an exact example and infinite families. Pages 5--10 prove Theorem 1. Pages 11--12 give checks, scope and comparisons.
+
+\newpage
+\sect{01 \quad CERTIFICATES}{A prime that cannot be kept}
+
+\lb{Lemma 2 (Type II construction [1]).} Take $u,a,K>0$, let $s=4uaK-1$ and suppose $s\mid ap+u$. Then
+\[
+ v=\frac{ap+u}{s},\qquad d=\frac{u+v}{a},\qquad
+ (x,y,z)=(uKv,\ pauK,\ pavK)
+ \tag{1}
+\]
+give a solution. Use it as a shift when $d<p$.
+
+\proof Since $s\equiv-1\bmod a$, $v\equiv-u\bmod a$. The equation $sv=ap+u$ gives $4uKv=p+d$, so $d\equiv3\bmod4$ and $x=x_d$. The last two reciprocals sum to $(u+v)/(paKu v)=d/(px)$, proving the identity.\done
+
+\sub{A complete numerical example}
+Take $p_0=5\,431\,561$. Then $x_3=1\,357\,891=139\cdot9769$. Shift 3 fails because $p_0$ and both prime factors are $1\bmod3$ (see page 3). Note III, Theorem 3, rules out every larger shift retaining $9769$, since
+\[
+ 176\cdot9769=1\,719\,344>184\,712=9(139+4)^2+671.
+\]
+The program also checks all 138 such shifts independently. Instead take $K=1$ in each of the following rows.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & $u$ & $a$ & $v$ & $d$ & $x_d$\\
+\midrule
+23 & 1 & 6 & 1\,416\,929 & 236\,155 & 1\,416\,929\\
+311 & 13 & 6 & 104\,789 & 17\,467 & 1\,362\,257\\
+647 & 1 & 162 & 1\,359\,989 & 8\,395 & 1\,359\,989\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three last entries are pairwise coprime and each is coprime to every integer from $1\,357\,891$ to $1\,357\,896$, the first six candidates. The first row reads
+\[
+ \frac4{5\,431\,561}=\frac1{1\,416\,929}+
+ \frac1{32\,589\,366}+\frac1{46\,176\,817\,777\,014}.
+\]
+
+\sub{Which primes can interfere?}
+Any prime common to $v$ and $p+c$ divides $u-ac$. Any common prime of $v_i,v_j$ divides $a_j u_i-a_i u_j$, by eliminating $p$ from $s_i v_i=a_i p+u_i$ and its counterpart. Apart from factors of $u_iK_i$, these fixed integers account for every possible intersection. They are nonzero for distinct reduced pairs $(u_i,a_i)$ with $a_i>1$. This elementary observation is what makes the later sieve possible.
+
+\newpage
+\sect{02 \quad AN INFINITE FAMILY}{Keeping the obstruction while changing the shift}
+
+\lb{Lemma 3.} Fix an integer $U\ge1$ with all prime factors $1\bmod3$. For a fixed modulus $M$ and residue $b$ satisfying $(M,6Ub(b+3))=1$, there are $\gg_{U,M} X/(\log X)^{3/2}$ primes $p\le X$ with
+\[
+ p\equiv b\bmod M,\qquad p=4UQ-3,\qquad Q=i^2+ij+j^2,\quad(i,j)=1.
+\]
+They satisfy $p\equiv1\bmod24$ and fail at 3. For all sufficiently large such primes no larger shift $d<p$ can keep $Q\mid x_d$.
+
+\proof Apply Fuchs et al. [2, Theorem 1.1(2)] with discriminant $-3$, leading coefficient 1, multiplier $4U$ and translation $-3$. The primitive form is positive definite, $(4U,3)=1$, the product of multiplier and translation is even, and the displayed gcd condition covers both progression hypotheses. The form is odd by primitivity. The prime 3 cannot divide $Q$ for $p>3$. Every prime $r\mid Q$ thus admits the nontrivial cube root $i/j\bmod r$ of 1, so $r\equiv1\bmod3$. Hence $p\equiv1\bmod8$ and $1\bmod3$.
+
+Recall the fixed-shift criterion. Writing $N=px_d$, a completion implies $(dy-N)(dz-N)=N^2$ with both factors positive. Reduce $(dy-N)/N=R/B$. Prime exponents show $RB\mid N$, and $(N,d)=1$ gives $d\mid R+B$. Conversely $t=(R+B)/d$ gives $y=Nt/B,z=Nt/R$. At 3 all divisors of $N$ are $1\bmod3$, excluding success.
+
+If $Q\mid x_d$, then $d=3+4hQ$, $1\le h<U$, and $x_d=Q(U+h)$. Note III, Lemma 2 gives $d\le(45/4)(U+h)^4$ for any success. Page 4 repeats the proof. This is bounded while $Q$ tends to infinity.\done
+
+\lb{Corollary 4.} The three parameter triples on page 2 work simultaneously with the same coprimalities for infinitely many such primes with $U=139$.
+
+\proof Use $b=p_0$. Take $M$ to be the product of the three $s_i$ times the product of distinct primes above 3 dividing any $u_iK_i$, $u_i-a_i c$ for $c=3,7,\ldots,23$, or $a_j u_i-a_i u_j$ for $i<j$. Direct integer calculation gives
+\[
+ M=322861976596897630779042437488121915,\qquad
+ (M,6\cdot139\,p_0(p_0+3))=1.
+\]
+Each $s_i$ divides $a_i p+u_i$. For every listed prime $r$, $rs_i\mid M$ when $r$ belongs to the second product. Thus each $v_i$ is unchanged modulo these primes. Also $2,3$ divide none of the new first denominators by (1). The page 2 intersection test proves the claim. Each $d_i<p$ for large $p$ by (1). No primality of $Q$ is claimed.\done
+
+\newpage
+\sect{03 \quad DETERMINISTIC DETAILS}{An obstruction and new fixed shifts}
+
+\lb{Proof of the bound used in Lemma 3.} Put $n=U+h$. Allocate prime copies by $Q=abC$, $n=ijT'$. The criterion on page 3 gives either $d\mid ai+bj$ or $d\mid pai+bj$, by reversing the pair to place $p$ first when present. All factors are units modulo $d$.
+
+In the first case orient $ai\ge bj$. Since $d\le2ai$, we have $2hbC<i$. Multiplication by $4hbC$ gives $d\mid4hb^2Cj-3i$. If this vanishes, put $t=(ai+bj)/d$. Substitution gives $bj=3t$ and $i=4hbCt$. Thus $3\mid n$ and $h\mid n$. Then $h\mid U$, $(h,3)=1$ and $U/h\equiv-1\bmod3$, impossible. Otherwise $d\le\max(i^2j,3i)$ since $4hb^2C<i^2$.
+
+In the other case $p\equiv4Qn\bmod d$ gives $kd=4a^2Cw+1$ with $w=i^2T'\le n^2$. Now $4aC(aw-khb)=3k-1>0$, so $3k>4aC$ and $w>4hbC/3$. Multiply the congruence by $4h^2 b^2 C$ to obtain
+\[
+ d\mid 9w+4h^2b^2C,\qquad
+ d<9w+9w^2/(4C)\le45n^4/4.
+\]
+This proves the bound for arbitrary composite $Q$ as well.\done
+
+\sub{Proposition 5 \quad A fixed list can be extended}
+Fix $U$ as in Lemma 3, a finite list $\calC$ of old shifts and any fixed $k\ge1$. There exist $k$ distinct fixed shifts above the list and $\gg X/(\log X)^{3/2}$ primes as in Lemma 3 for which all $k$ succeed with pairwise coprime first denominators, each coprime to all the old ones. Constants may depend on the fixed data.
+
+\proof Choose distinct primes $d_i$ in $(D,2D)$ for sufficiently large $D$, all $19\bmod24$ and $1\bmod r$ at every prime $r\ge5$ dividing $U$ or at most $k+2$. This follows from the prime number theorem in one fixed reduced progression. Require $p\equiv-4\bmod d_i$. No $d_j$ divides $p+d_i$ because $d_i\ne4\bmod d_j$ by the size interval and the common class modulo 8.
+
+Take every prime $r\ge5$ dividing some $d_i-d_j$ with $i\ne j$ or $d_i-c$ with $c\in\calC$. Skip the $d_j$ and primes of $U$. At the other primes avoid $0,-3,-d_1,\ldots,-d_k$ for $p$. This is possible by the choice of the small-prime classes and the count at larger primes. The Chinese remainder theorem gives a progression allowed by Lemma 3. At $r\mid U$, $p+d_i\equiv-2\bmod r$. At 2 and 3 each $x_{d_i}$ is a unit. Subtraction now excludes every common factor. Finally $d_i\mid p+4$ gives $d_i\mid x_{d_i}+1$, proving success with $(R,B)=(x_{d_i},1)$.\done
+
+\newpage
+\sect{04 \quad PROOF OF THEOREM 1}{How to count compatible solutions}
+
+We may discard $p\le X^{9/10}$ at negligible cost. The symbol $q$ now always denotes a prime. Put
+\[
+ y_0=(\log X)/1000,\quad Y=(\log X)^{10},\quad
+ W=\prod_{q\le y_0}q,\qquad I=[S^{1/100},S^{3/100}].
+\]
+By the prime number theorem $W\le X^{1/100}$ for large $X$. Work first in one unit class $p\equiv b\bmod W$. Call a positive integer $z$-rough if all its prime factors exceed $z$.
+
+\lb{Candidate triples.} For $z=y_0$ or $Y$ and integer $b'$ use all triples $(u,a,s)$ with $s$ prime satisfying
+\[
+ u,a\in I,\quad 6\mid a,\quad (u,a)=1,\quad
+ \sqrt S<s\le S,\quad K=\frac{s+1}{4ua}\in\mathbb N,
+ \qquad uK(ab'+u)\ \text{is $z$-rough}. \tag{2}
+\]
+Use positive representatives $b'$. A triple is realized when $p\equiv-u/a\bmod s$. At a given $s$ different pairs give different residues, because $|a'u-au'|<S^{.06}<s$ and both fractions are reduced. By (1),
+\[
+ d=\frac p s+\frac{u}{a}(1+1/s)
+\]
+is above $S^{1/4}$ and below $p$ for all our inputs when $X$ is large.
+
+The original candidates use $z=y_0,b'=b$. Their realized $x_d$ are $y_0$-rough since $sv=ap+u$. When $b'\equiv b\bmod W$, the candidates at $Y,b'$ form a subset of the original ones. Define the weight of a collection to be the sum of $1/s$ over its triples.
+
+\lb{Lemma 6.} The original weight is at most $C_0F$ uniformly in the unit $b$. The weight at $Y,b'$ is at least $c_0F$ uniformly in $b'$, for absolute $C_0,c_0>0$.
+
+\sub{Why two bounds are needed}
+The upper bound controls the cost of listing previously realized solutions. The lower bound supplies fresh choices when their prime factors have been specified. We use the full original collection for the upper bound. We select a smaller collection only at the last sieve step.
+
+\lb{Elementary sieve estimate used below.} For $z\in\{y_0,Y\}$, in an interval of length $R\ge S^{.01}/2$, forbid at most two classes at each prime $q\le z$, fewer than $q$ at every prime. The count is $R\prod(1-\nu_q/q)+O(RL^{-10})$ where $\nu_q$ is the number forbidden. Indeed, truncate inclusion and exclusion at adjacent even and odd orders $J=L+O(1)$. The main-term gap divided by $R$ is at most $(\sum\nu_q/q)^J/J!\ll L^{-10}$ by Mertens. All rounding errors together are at most $(3z)^{J+2}=\exp(O(L^2))=o(RL^{-10})$ by the Chinese remainder theorem.
+
+\newpage
+\sect{05 \quad PROOF OF LEMMA 6}{Mass of the rational parameters}
+
+The conditions on $(u,a)$ in (2) are $6\mid a$, $(u,a)=1$ and $u(ab'+u)$ $z$-rough. Fix $a$ first. At primes $q\le z$ forbid $0,-ab'$ for $u$. These classes coincide at 2 and 3. The product of survival factors is always $\gg L^{-2}$ since $\log z\asymp L$. For $z=y_0,b'=b$ a unit class, it is
+\[
+ \ll \frac{B(a)}{L^2},\qquad
+ B(a)=\prod_{\substack{q\mid a\\ q\ge5}}\frac{q-1}{q-2}.
+\]
+Indeed for $q\ge5$ the two classes merge only at divisors of $a$. The product of $1-2/q$ over $5\le q\le z$ is comparable to $(\log z)^{-2}$ by Mertens, since $(1-2/q)/(1-1/q)^2=1+O(q^{-2})$.
+
+Use the elementary estimate on doubling intervals for $u\in I$, counting full intervals for the lower bound and covering the endpoints for the upper bound. There are $\asymp T$ intervals. The reciprocal sum lost to primes $q\mid a$, $q>z$, is
+\[
+ \ll T\sum_{\substack{q\mid a\\q>z}}\frac1q\ll T^2/z=o(T/L^2)
+\]
+by summing over multiples. Also $u/\ph(u)\ll1$ since the sum of the reciprocals of its prime factors is $O(T/z)$. Thus the sum of $1/\ph(u)$ is $\gg T/L^2$ in the lower case and $\ll T B(a)/L^2$ in the upper case.
+
+\sub{Summing over the second parameter}
+We have $(4a,u)=1$. The sum of $1/(4a)$ for $a\in I$ divisible by 6 is $\gg T$, while
+\[
+ \sum_{a\in I}\frac{B(a)}{\ph(4a)}\ll T.
+\]
+For the latter, $a B(a)/\ph(4a)\ll\prod_{q\mid a}(1+C/q)$ for an absolute constant $C$. Expand this product over squarefree divisors $j\mid a$ and sum $1/a$ over multiples of $j$. The remaining series is bounded by $\prod_q(1+C/q^2)<\infty$. We have proved that
+\[
+ \sum_{(u,a)\ {\rm allowed}}\frac1{\ph(4ua)}
+ \quad\text{is}\quad
+ \begin{cases}
+ \ll T^2/L^2 &\text{for the original collection},\\
+ \gg T^2/L^2 &\text{for the collection at }Y,b'.
+ \end{cases} \tag{3}
+\]
+These bounds are uniform in the residue representative. In particular the second one needs no unit condition at primes beyond $y_0$.
+
+\newpage
+\sect{06 \quad PROOF OF LEMMA 6}{Prime moduli with a rough quotient}
+
+Count $s$ in a doubling interval $(x,2x]$ between $\sqrt S$ and $S$. At the endpoints a covering interval in $[\sqrt S/2,2S]$ suffices for an upper bound. Write $M=4ua$. To make $K=(s+1)/M$ rough, include and exclude the conditions
+\[
+ s\equiv-1\bmod Me,\qquad e\text{ a squarefree product of primes }\le z .
+\]
+As on page 5 take two adjacent truncations $J=L+O(1)$. Then $Me\le4S^{.06}\exp(O(L^2))\le x^{1/4}$.
+
+\lb{External input.} We use the classical Bombieri--Vinogradov theorem [3] in the following weaker range. If $E(x,m)$ is the largest absolute error in counting primes in $(x,2x]$ in a reduced class modulo $m$ with main term $(\li(2x)-\li(x))/\ph(m)$, then for any fixed $A>0$,
+\[
+ \sum_{m\le x^{1/4}} E(x,m)\ll_A x/(\log x)^A .
+\]
+This is the usual prime-counting version. Apply the weighted version at both endpoints and inside the partial summation integral over $x\le t\le2x$. The sum over moduli can be taken inside the integral after using absolute values, since $x^{1/4}$ is in range for every $t$. Prime powers contribute $O(x^{3/4}\log^2 x)$ in total.
+
+\lb{Multiplicity of errors.} Each modulus $m=4uae$ occurs at most $\tau_3(m)$ times, since $(4u,a,e)$ is an ordered factorization of $m$. Here $\tau_j$ counts ordered factorizations into $j$ factors. Cauchy's inequality gives
+\[
+ \sum_{m\le x^{1/4}}\tau_3(m) E(x,m)
+ \le \Big(\sum E\Big)^{1/2}
+      \Big(\sum \tau_3(m)^2 E(x,m)\Big)^{1/2}
+ \ll x/(\log x)^{15}.
+\]
+Indeed $E(x,m)\ll x/\ph(m)$ by counting integers, and
+$\sum_{m\le x}\tau_3(m)^2/\ph(m)\ll(\log x)^{10}$ by the Euler product. Each prime contributes $1+9/q+O(q^{-2})$ since $\tau_3(q^j)=(j+1)(j+2)/2$. Take $A=40$.
+
+\lb{Main term.} Relative to $1/\ph(M)$, a prime $q$ in $e$ contributes $\ph(M)/\ph(Mq)$, equal to $1/q$ if $q\mid M$ and $1/(q-1)$ otherwise. These ratios multiply over distinct primes, even when $e$ shares factors with $M$. The survival product is $\asymp1/L$ by Mertens, since $2\mid M$ and the other factors differ from $1-1/q$ by $O(q^{-2})$. The truncation gap is $O(L^{-10})$ relatively to the unsieved main term, as on page 5.
+
+By (3), after weighting by $1/s\asymp1/x$, each interval contributes $\ll T^2/(L^3\log x)$ in the upper case and $\gg T^2/(L^3\log x)$ in the lower case. The total over $\asymp T$ intervals has the desired scale $T^2/L^3=F$. This proves Lemma 6.\done
+
+\newpage
+\sect{07 \quad THE PREVIOUS SOLUTIONS}{Conditioning on the factors that could recur}
+
+Suppose a prime fails the conclusion of Theorem 1. Among the realized original candidates whose first denominators avoid all $x_c$, $c\in\calC$, choose a maximal pairwise coprime family. Its size $m$ is less than $H$. The empty family is allowed. Fix such a list for counting. Its primes $s_i$ are distinct by the uniqueness of the residue for a realized pair at a given $s$.
+
+Put $P_*=\prod_{i\le m}s_i$ and $R=\rad(\prod_{i\le m}s_i u_i K_i)$, where $\rad$ is the product of the distinct prime divisors. Thus $(W,R)=1$ and
+\[
+ R\le S^{2m}\le X^{2\eta},\qquad P_*\mid R.
+\]
+The class $b\bmod W$ and the $m$ realizations cost one residue modulo $WP_*$. For each $q\le S$ outside $WR$ let $\lambda_q$ count the distinct roots modulo $q$ of the list of forms
+\[
+ p+c\quad(c\in\calC),\qquad a_i p+u_i\quad(1\le i\le m). \tag{4}
+\]
+This means the union of their root sets. No form vanishes identically since $(a_i,u_i)=1$. We have $0\le\lambda_q\le2H$. Let $Q$ be the product of exactly those primes in this range at which $p$ hits a root. Page 10 treats $Q>X^{1/20}$.
+
+\lb{Lemma 7.} Suppose $Q\le X^{1/20}$. Fix a residue $b'\bmod WRQ$ consistent with $b$, the list and the root conditions at $Q$. There is a collection of original candidates of weight $\gg F$ whose primes $s$ do not divide $WRQ$, with pairs distinct from those in the list, such that any realization on an input with this exact $Q$ extends the family.
+
+\proof Start with Lemma 6 at $Y,b'$. Require $(uK(ab'+u),WRQ)=1$. Only prime divisors $q>Y$ of $WRQ$ can remove candidates. Each costs
+\[
+ \ll T^3/q+T^2S^{-.01}
+\]
+by ignoring primality and using $1/s\ll1/(uaK)$. For a multiple of $q$ in $u$ or $K$ use the harmonic sum over multiples up to $S$. For $u\equiv-ab'\bmod q$ use $O(T/q+S^{-.01})$ for its reciprocal sum in $I$ by spacing. Over $O(\log X)$ primes this is $o(F)$. Deleting $s\mid WRQ$ costs $O((\log X)S^{.06-.5})$ by counting pairs. Each old pair costs $O(T/(ua))\ll T S^{-.02}$.
+
+Now $x_d=uKv$ avoids every prime in $WRQ$. Outside $WRQ$ a common divisor prime at most $S$ would hit a root of (4), contrary to exactness. A larger common prime would divide $u-ac$ or $a_i u-au_i$, nonzero integers of magnitude less than $\sqrt S$, by page 2. This proves the lemma.\done
+
+\newpage
+\sect{08 \quad A JOINT SIEVE}{The exact-set cost cancels}
+
+Fix $0<\sigma<10^{-3}$ smaller than half the lower constant in Lemma 7. Choose $\eta$ sufficiently small compared with $\sigma$. For each residue in Lemma 7 take a subcollection of weight between $\sigma F$ and $2\sigma F$ by adding triples until the first threshold is crossed. Only this final collection is shortened. Fix the choice for each residue before counting inputs.
+
+At $q\le S$ outside $WRQ$ forbid both the $\lambda_q$ roots of (4) and the $\nu_q$ residues realizing a selected triple with $s=q$. These are disjoint since a collision forces $s\mid u-ac$ or $s\mid a_i u-au_i$, excluded on page 8. Thus
+\[
+ \sum\nu_q/q\ge\sigma F,\quad
+ \sum(\lambda_q+\nu_q)\log q/q\le(4\eta+2\sigma)\log X,\quad
+ \max_q(\lambda_q+\nu_q)/q=o(1).
+\]
+Use $\sum_{q\le S}(\log q)/q\le2T$, $q>y_0$ and $\nu_q\le S^{.06}$ supported on $q>\sqrt S$. A maximal family requires avoidance of all these classes.
+
+\lb{Upper sieve details.} Index the progression modulo $WRQ$ by consecutive integers. Its length is $\asymp X/(WRQ)\ge X^{.9}$ up to an absolute factor for small $\eta$. On the squarefree products of primes with exclusions put $g(q)=(\lambda_q+\nu_q)/q$, $f(q)=g(q)/(1-g(q))$, extended multiplicatively. With $D=X^{.03}$ put $G=\sum_{j\le D} f(j)$ including 1. Choose weights by
+\[
+ \sum_{j\le D,\ h\mid j}g(j)\rho_j=\mu(h)f(h)/G ,
+\]
+where $\mu$ is the M\"obius function. Inversion gives $\rho_1=1$, $|\rho_j|\le1/g(j)\le j$. Square the sum of $\rho_j$ over $j$ all of whose prime factors exclude the integer. This majorizes the survivor indicator. Counting intersections by the Chinese remainder theorem gives at most the length divided by $G$, plus $O(D^6)$. Indeed the quadratic form with entries $g([i,j])$ equals $1/G$ by using $1/g((i,j))=\sum_{h\mid(i,j)}1/f(h)$ and the displayed system. Rounding costs $\ll\sum_{i,j\le D}i^2j^2$.
+
+Select primes independently with probabilities $g(q)$. The expected log product is below $(\log D)/2$ by the second bound above. Markov therefore gives $G\ge\tfrac12\prod(1-g(q))^{-1}$. The survival product is $X^{-o(1)}$ since $\sum g(q)\ll F L=o(\log X)$, absorbing the rounding error. We obtain the bound
+\[
+ \ll\frac{X}{WRQ}\,e^{-\sigma F}
+ \prod_{\substack{q\le S\\ q\nmid WRQ}}(1-\lambda_q/q). \tag{5}
+\]
+Here $1-(\lambda_q+\nu_q)/q\le(1-\lambda_q/q)e^{-\nu_q/q}$.
+
+\newpage
+\sect{09 \quad END OF THEOREM 1}{Summing without an independence assumption}
+
+For fixed $b$ and old list there are at most $(R/P_*)\prod_{q\mid Q}\lambda_q$ admissible residues modulo $WRQ$. Multiply (5) by this count. Its product of local factors is now
+\[
+ \prod_{q\mid Q}\lambda_q/q\ \prod_{\substack{q\le S\\ q\nmid WRQ}}(1-\lambda_q/q).
+\]
+These expressions sum to one over all squarefree $Q$ supported on the primes $q\le S$ outside $WR$. This is simply the expansion of a product of sums. Restricting $Q\le X^{1/20}$ can only decrease the result. Thus the total cost in this case is $\ll Xe^{-\sigma F}/(WP_*)$.
+
+\sub{The tail of the product}
+If $Q>X^{1/20}$, some divisor $D_0$ lies in $(X^{1/20},X^{.06}]$ by multiplying its prime factors until the first crossing and using $S<X^{.01}$. Define the nonnegative multiplicative weight $f_0(q)=q^{1/T}-1$ on squarefree integers. Then
+\[
+ \sum_{\substack{D\mid Q\\D\le X^{.06}}} f_0(D)
+ \ \ge\ \sum_{D\mid D_0} f_0(D)=D_0^{1/T}\ge e^{F/20}.
+\]
+For each such $D$, impose the old realizations and a root at each $q\mid D$. Since $WP_*D<X$, the count is at most $2X\prod_{q\mid D}\lambda_q/(WP_*D)$. Summing the weights and extending the nonnegative sum to all products bounds the tail by
+\[
+ \frac{2X}{WP_*}e^{-F/20}
+ \prod_{\substack{q\le S\\q\nmid WR}}(1+\lambda_q f_0(q)/q)
+ \le\frac{2X}{WP_*}\exp\{(-1/20+4(e-1)\eta)F\}.
+\]
+Use $e^t-1\le(e-1)t$ on $[0,1]$ and the prime sum on page 9.
+
+\sub{All previous lists}
+For each $b$, the sum of $1/P_*$ over possible unordered lists of length $m$ is at most $(C_0F)^m/m!$ by Lemma 6. Expanding the power counts each valid list in every order. Summing over $0\le m<H$ costs at most
+\[
+ (H+1)\exp\{\eta F\log(eC_0/\eta)\},
+\]
+by $m!\ge(m/e)^m$ and monotonicity of $t\log(eC_0F/t)$ for $t<C_0F$. Choose $\eta$ so small that the two preceding exponential savings dominate this cost. The at most $W$ choices of $b$ absorb the remaining $1/W$. Adding back $O(X^{.9})$ small inputs proves Theorem 1 for some $\gamma>0$.\done
+
+\newpage
+\sect{10 \quad COMPUTATIONAL AUDIT}{Exact integer checks through ten million}
+
+\lb{Finite protocol.} We prescribe $c=3,7,11,15,19,23$. For each prime $p\le10^7$ in the target class, enumerate primes $s\le5000$ in increasing order. For each $s=4uaK-1$ take positive $u,a,K$ with $a$ even and $(u,a)=1$. Order the pairs first by $a$, then by $u$. Test $s\mid ap+u$ and $0<d<p$. Accept a row if its $x_d$ is coprime to all six old denominators and all accepted ones. Every accepted row is verified again by integer arithmetic, including
+\[
+ 4xyz=p(xy+xz+yz).
+\]
+This finite search uses a smaller range of $s$ and more flexible parameters than (2). Its count is a certified lower bound on the attainable size for the given input. A count of zero is inconclusive.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group & Inputs & At least 1 & At least 2 & At least 3\\
+\midrule
+All target primes & 82\,887 & 10\,155 & 664 & 11\\
+Shift 3 fails & 35\,750 & 4\,608 & 324 & 3\\
+Failure with a blocked prime & 13\,054 & 1\,622 & 128 & 2\\
+Failure with prime $x_3$ & 16\,058 & 2\,216 & 151 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A blocked prime here means $x_3=qU$ with $q$ its largest prime factor, $U>1$, and $176q>9(U+4)^2+671$. The exclusion of every shift retaining $q$ follows from Note III. For the source classification, Lemma 3's divisor argument shows that shift 3 fails exactly when every prime factor of $x_3$ is $1\bmod3$. In the other direction a prime factor $2\bmod3$ works against 1. The rows overlap.
+
+\sub{Reproduction}
+Use Python 3.10 or later in the project directory, with no additional packages.
+\begin{quote}\ttfamily
+python packing.py 5431561\\
+python packing.py --sweep\\
+python -m unittest -v test\_packing
+\end{quote}
+The first command prints the three certificates on page 2. The sweep writes \texttt{packing.csv} and \texttt{packing\_examples.csv}. The tests recompute all 138 forbidden shifts for the example via the $N^2$ criterion, reconstruct the modulus on page 3, validate the lookup table for small moduli against direct search, and check a finite example of the product expansion on page 10. None of these computations is used to extrapolate a density or to prove the asymptotic estimates.
+
+\newpage
+\sect{11 \quad SCOPE AND REFERENCES}{What has changed and what remains open}
+
+\lb{The precise gain.} Theorem 1 requires many successful first denominators to be pairwise coprime in full and to avoid a prescribed list simultaneously. The main argument combines a count of prime moduli with the determinants on page 2 and the exact conditioning on pages 8--10. We found no identical statement in the sources checked. This comparison is limited and we make no priority claim.
+
+For fixed $U$ in Lemma 3 even the entire block $Q$ can become unusable. That lemma gives $\gg X/(\log X)^{3/2}$ genuine failures. The exceptional bound in Theorem 1 is smaller than this by a factor tending to zero. Consequently almost all such inputs also admit the growing collection in Theorem 1, with 3 included in the old list. This uses fixed $U,M$, with no uniform lower bound when either grows.
+
+\lb{The remaining problem.} No estimate here bounds the number of exceptional primes by zero. The prescribed list must be fixed before the input is seen. The constants and the onset of the asymptotic estimates have not been optimized. The fixed families supply solutions under local conditions. They do not cover every prime satisfying the obstruction in Note III. In particular there is no deduction that infinitely many of the quotients $Q$ in Lemma 3 are prime.
+
+\sub{Sources and comparisons}
+\smallref{1}{B. Dahan, \href{https://arxiv.org/pdf/2608.24035}{Sieve dimension and search depth}, Theorem 3.9. Formula (1) is the known Type II reconstruction with $K$ as its remaining factor.}
+\smallref{2}{E. Fuchs, C. Hsu, J. Rickards, D. Schindler and K. E. Stange, \href{https://arxiv.org/pdf/2504.20289v1}{Primes represented by shifted quadratic forms}, Theorem 1.1(2). This is the external existence theorem on page 3.}
+\smallref{3}{K. Kedlaya, \href{https://kskedlaya.org/18.785/bombieri.pdf}{The Bombieri--Vinogradov theorem}, Theorem 1, applied to the weighted prime sums. We also use classical Mertens estimates, the prime number theorem for fixed progressions and the Chinese remainder theorem.}
+\smallref{4}{C. Elsholtz and T. Tao, \href{https://arxiv.org/pdf/1107.1010}{Counting the number of solutions}, Theorem 1.8, give lower bounds on total counts on a set of primes of relative density one. X. Jiang, \href{https://arxiv.org/abs/2609.09204}{Counting Type I and Type II solutions}, studies further distribution questions.}
+\smallref{5}{B. Dahan, \href{https://arxiv.org/pdf/2611.08717}{Composite witness sieves}, Theorem 9.7(b), separates prime factors above the difference scale of short shifts. The \href{https://github.com/nightwarelabz/centl/blob/6cb70242a392e8589779323e6df76f9f0e3c06a0/research/erdos-straus/MORDELL-HARD-232-COPRIME-TRIPLES.md}{CENTL triple construction} obtains coprimality after removing specified small factors and leaves success open.}
+\smallref{6}{D. Trybushnyi, \href{https://arxiv.org/pdf/2611.14167v2}{The exponent $3/4$ for the exceptional sets}, Theorem 1.1, gives a stronger exponent for unrestricted nonrepresentability. We make no improvement claim for that problem.}
+\smallref{7}{\href{https://github.com/Algorandius/erdos-straus-weighted}{Project archive}. Note III, Theorem 3 and Lemma 2, together with the source code, tests and data for this note.}
+
+\end{document}

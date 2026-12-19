@@ -1,6 +1,40 @@
 # Weighted signed factorizations for a prescribed Erdős–Straus denominator
 
-**Research notes · Updated 17 December 2026 · The full conjecture remains open.**
+**Research notes · Updated 19 December 2026 · The full conjecture remains open.**
+
+## Note IV · Pairwise coprime first denominators
+
+[12-page proof](packing.pdf) · [LaTeX source](packing.tex) · [Python search](packing.py) · [Tests](test_packing.py) · [Counts](packing.csv) · [Certificates](packing_examples.csv)
+
+For a prime $p\equiv1\pmod{24}$ write $x_c=(p+c)/4$ for $0<c<p$, $c\equiv3\pmod4$. A shift succeeds when $4/p=1/x_c+1/y+1/z$ has a completion in positive integers.
+
+### When keeping a prime factor fails
+
+Take $p=5431561$. Shift 3 fails and $x_3=139\cdot9769$. All 138 larger shifts retaining 9769 fail. Three other shifts give the following first denominators.
+
+| Shift | First denominator |
+| --- | --- |
+| 236155 | 1416929 |
+| 17467 | 1362257 |
+| 8395 | 1359989 |
+
+They are pairwise coprime. Each is also coprime to all six old candidates $x_3,x_7,x_{11},x_{15},x_{19},x_{23}$. For example,
+
+$$
+\frac4{5431561}=\frac1{1416929}+\frac1{32589366}+\frac1{46176817777014}.
+$$
+
+Pages 2–4 give the certificates and prove an infinite extension with $x_3=139Q$, allowing $Q$ to be composite. For all sufficiently large inputs in that family, no larger shift retaining the whole of $Q$ can work. The three constructions avoid every prime factor of $Q$.
+
+### A growing collection of solutions
+
+Put $F=(\log X)^{2/3}/\log\log X$. For some absolute constants $\eta,\gamma>0$, take $H=\lfloor\eta F\rfloor$. **Theorem 1** supplies $H$ successful first denominators which are pairwise coprime and each coprime to all the first $H$ candidate denominators, apart from $O(X\exp(-\gamma F))$ target primes up to $X$. All prime factors of the new first denominators exceed $(\log X)/1000$. Page 1 gives the more general version for a list chosen before seeing the input.
+
+The proof combines [Dahan's Type II formula](https://arxiv.org/pdf/2608.24035#page=13) with a sieve that keeps track of primes already used. Page 10 shows why summing over their exact sets works. The exceptional set can still contain individual primes. This is an AI-assisted research draft without independent peer review or a priority claim.
+
+### Replication
+
+Run `python packing.py 5431561` to verify the three solutions. Run `python packing.py --sweep` to regenerate the tables for all 82,887 target primes up to ten million. Run `python -m unittest -v` to execute all tests. The finite search takes prime moduli through 5,000 and greedily accepts compatible certificates. A zero count is inconclusive. Rebuild with `pdflatex -no-shell-escape packing.tex`.
 
 ## Note III · Transferring a divisor between shifts
 

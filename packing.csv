@@ -1,0 +1,5 @@
+input_limit,s_limit,group,inputs,at_least_1,at_least_2,at_least_3,at_least_4,at_least_5,largest_greedy_count,first_at_largest
+10000000,5000,all,82887,10155,664,11,0,0,3,4583041
+10000000,5000,miss_3,35750,4608,324,3,0,0,3,5431561
+10000000,5000,miss_3_large_prime,13054,1622,128,2,0,0,3,5431561
+10000000,5000,miss_3_prime_source,16058,2216,151,0,0,0,2,27481
